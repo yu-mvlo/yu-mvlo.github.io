@@ -391,6 +391,62 @@ nav.scrolled { background: var(--main); }
 @media (prefers-reduced-motion: reduce) {
   .hero-text > * { opacity: 1; animation: none; }
 }
+
+/* ---------- カードごとの色(見出しの帯の色になる) ---------- */
+.card--news    { --accent: #ff6b6b; }
+.card--game    { --accent: #2b7cff; }
+.card--club    { --accent: #f5a623; }
+.card--comment { --accent: #2e9e4f; }
+
+/* ---------- カード見出し: 帯 → 文字の順にフェードイン ---------- */
+.card h2 {
+  position: relative;
+  margin: 0 0 1em;
+  padding: 0.5em 0.8em;
+  color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.card h2::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent, var(--main));
+}
+
+.card h2 span {
+  position: relative;
+  display: inline-block;
+}
+
+.js .card h2::before {
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.js .card h2 span { opacity: 0; }
+
+.js .fade-in.show h2::before {
+  animation: title-wipe 0.6s ease 0.3s forwards;
+}
+.js .fade-in.show h2 span {
+  animation: title-text 0.5s ease 0.8s forwards;
+}
+
+@keyframes title-wipe {
+  to { transform: scaleX(1); }
+}
+@keyframes title-text {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js .card h2::before { transform: none; }
+  .js .card h2 span { opacity: 1; }
+  .js .fade-in.show h2::before,
+  .js .fade-in.show h2 span { animation: none; }
+}
   </style>
 </head>
 
@@ -420,9 +476,8 @@ nav.scrolled { background: var(--main); }
 </header>
 
   <main class="container">
-
-    <section class="card fade-in">
-      <h2 id="news">お知らせ</h2>
+<section class="card fade-in card--news">
+  <h2 id="news"><span>お知らせ</span></h2>
       <ul class="news-list">
         <!-- class="pinned" を付けると上部に固定されます。data-date は YYYY-MM-DD 形式 -->
         <li data-date="2026-02-27">当Webを公開しました。</li>
@@ -434,7 +489,7 @@ nav.scrolled { background: var(--main); }
       </ul>
     </section>
 
-    <section class="card fade-in">
+    <section class="card fade-in card--game">
       <h2 id="about-game">NSMB - Mario vs Luigi Onlineとは</h2>
       <p>NSMB - Mario vs Luigi Onlineは、New Super Mario Bros.の「マリオ VS ルイージ」モードをオンラインで再現したゲーム。最大10人でプレイ可能で、新規ステージやパワーアップアイテムが追加されている。プレイヤーはマリオまたはルイージを選択し、コインやスターを集めたり、敵を倒してスコアを競い合う。ゲームはPCやモバイルデバイスでプレイでき、古典的なジャンプ＆ランゲーム、PVPなどを体験できる。また、Mod制作が盛んなゲームでもある。</p>
       <a class="logo-link" href="https://ipodtouch0218.itch.io/nsmb-mariovsluigi" target="_blank" rel="noopener noreferrer">
@@ -442,7 +497,7 @@ nav.scrolled { background: var(--main); }
       </a>
     </section>
 
-    <section class="card fade-in">
+    <section class="card fade-in card--club">
       <h2 id="about-club">NSMB - Mario vs Luigi Online 同好会とは</h2>
       <p>「NSMB - Mario vs Luigi Online 同好会」とはyuto131氏が主体となり、NSMB - Mario vs Luigi Onlineをプレイしている人を集め、2025年7月にグループを結成した。現在は20名近くのプレイヤーが所属しており、活発に活動を続けている。</p>
       <div class="card-links">
@@ -451,7 +506,7 @@ nav.scrolled { background: var(--main); }
       </div>
     </section>
 
-    <section class="card fade-in">
+    <section class="card fade-in card--comment">
       <h2 id="comment">コメント送信</h2>
       <div class="form-box">
         <form id="comment-form"
