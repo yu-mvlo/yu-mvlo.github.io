@@ -506,6 +506,33 @@ nav.scrolled { background: var(--main); }
   height: 100%;
   border: 0;
 }
+
+/* ---------- YouTubeボタン ---------- */
+/* ヒーロー用: .main-button の青いグラデーションを赤に差し替え */
+.main-button--youtube {
+  background: linear-gradient(135deg, #e62117, #b31217);
+}
+
+/* フッター用: Discordボタンと同じ形で赤色 */
+.youtube-button {
+  display: inline-block;
+  background: #ff0000;
+  color: #fff;
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.youtube-button:hover {
+  background: #cc0000;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 700px) {
+  .youtube-button { width: 80%; font-size: 16px; }
+}
   </style>
 </head>
 
@@ -530,6 +557,7 @@ nav.scrolled { background: var(--main); }
       <a href="member.html" class="main-button">主要メンバー紹介</a>
       <a href="history.html" class="main-button">沿革</a>
       <a href="https://discord.gg/pdFnaVTfHz" class="main-button" target="_blank" rel="noopener noreferrer">Discord参加</a>
+      <a href="https://www.youtube.com/@MvLO_doukoukai_jp" class="main-button main-button--youtube" target="_blank" rel="noopener noreferrer">▶ 公式YouTube</a>
     </div>
   </div>
       <a href="#content" class="scroll-down" aria-label="下へスクロール">
@@ -542,7 +570,7 @@ nav.scrolled { background: var(--main); }
   <h2 id="Youtube"><span>同好会公式Youtube最新動画</span></h2>
 <div class="video-container">
   <iframe
-    src="https://www.youtube-nocookie.com/embed/gYbCycggHfo?autoplay=1&mute=1"
+    src="https://www.youtube-nocookie.com/embed/gYbCycggHfo?autoplay=1&mute=1&cc_load_policy=0"
     title="同好会Youtube 初投稿動画"
     loading="lazy"
     allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -563,6 +591,7 @@ nav.scrolled { background: var(--main); }
         <li class="pinned" data-date="2026-03-30"><a href="news20260330.html">当サイト一般公開について</a></li>
         <li class="pinned" data-date="2026-04-18"><a href="election202602.html">【告知】第二代目管理者選挙(告示4月21日 開票4月30日)が実施されます。</a></li>
         <li class="pinned" data-date="2026-04-30"><a href="election202602.html">【お知らせ】新管理者はyu氏・sm64氏に決定しました。</a></li>
+        <li class="pinned" data-date="2026-08-31"><a href="https://www.youtube.com/@MvLO_doukoukai_jp">【お知らせ】同好会公式Youtubeが開設されました。</a></li>
       </ul>
     </section>
 
@@ -629,6 +658,8 @@ nav.scrolled { background: var(--main); }
         <p>同好会公式Discordはこちら</p>
         <a href="https://discord.gg/mCdQGTxTQy" class="discord-button" target="_blank" rel="noopener noreferrer">Discordサーバーに参加</a>
       </div>
+      <p>公式YouTubeはこちら</p>
+  <a href="https://www.youtube.com/@MvLO_doukoukai_jp" class="youtube-button" target="_blank" rel="noopener noreferrer">▶ YouTubeチャンネルを見る</a>
     </div>
     <div class="footer-bottom">
       <p>© 2025 Mario vs Luigi Online 同好会</p>
