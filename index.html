@@ -396,6 +396,7 @@ nav.scrolled { background: var(--main); }
 }
 
 /* ---------- カードごとの色(見出しの帯の色になる) ---------- */
+.card--Youtube { --accent: #c71585; }
 .card--news    { --accent: #ff6b6b; }
 .card--game    { --accent: #2b7cff; }
 .card--club    { --accent: #f5a623; }
@@ -489,6 +490,22 @@ nav.scrolled { background: var(--main); }
   .scroll-down { opacity: 1; animation: none; }
   .scroll-arrow { animation: none; }
 }
+
+/* ---------- YouTube埋め込み ---------- */
+.video-container {
+  position: relative;
+  aspect-ratio: 16 / 9;   /* 横16:縦9を保つ */
+  margin-top: 15px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+.video-container iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
   </style>
 </head>
 
@@ -520,6 +537,20 @@ nav.scrolled { background: var(--main); }
     <span class="scroll-arrow" aria-hidden="true">▽</span>
   </a>
 </header>
+
+<section class="card fade-in card--Youtube">
+  <h2 id="Youtube"><span>同好会公式Youtube最新動画</span></h2>
+<div class="video-container">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/gYbCycggHfo?autoplay=1&mute=1"
+    title="同好会Youtube 初投稿動画"
+    loading="lazy"
+    allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allowfullscreen>
+  </iframe>
+</div>
+</section>
 
   <main class="container" id="content">
 <section class="card fade-in card--news">
