@@ -16,6 +16,7 @@
   --main-light: #2a5298;
   --radius: 12px;
   --shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+  --nav-h: 56px;
 }
 
 * { box-sizing: border-box; }
@@ -351,7 +352,9 @@ nav.scrolled { background: var(--main); }
 
 /* ---------- ヒーロー(最初の大きな画像) ---------- */
 .hero {
-  min-height: 60vh;
+  position: relative;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -473,6 +476,10 @@ nav.scrolled { background: var(--main); }
       <a href="https://discord.gg/pdFnaVTfHz" class="main-button" target="_blank" rel="noopener noreferrer">Discord参加</a>
     </div>
   </div>
+      <a href="#content" class="scroll-down" aria-label="下へスクロール">
+    <span>Scroll</span>
+    <span class="scroll-arrow" aria-hidden="true">▽</span>
+  </a>
 </header>
 
   <main class="container">
