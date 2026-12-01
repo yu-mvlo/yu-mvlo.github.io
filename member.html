@@ -360,10 +360,21 @@ nav.scrolled { background: var(--main); }
   </nav>
 
   <main class="container">
-    <header class="page-hero">
-      <h1>MVLO 同好会 所属メンバー</h1>
-      <p>Mario vs Luigi Online 同好会公式サイト</p>
-    </header>
+  <header class="hero">
+  <div class="hero-text">
+    <h1>MVLO同好会へようこそ</h1>
+    <p>Mario vs Luigi Online を楽しむコミュニティ</p>
+    <div class="home-buttons">
+      <a href="member.html" class="main-button">主要メンバー紹介</a>
+      <a href="history.html" class="main-button">沿革</a>
+      <a href="https://discord.gg/pdFnaVTfHz" class="main-button" target="_blank" rel="noopener noreferrer">Discord参加</a>
+    </div>
+  </div>
+      <a href="#content" class="scroll-down" aria-label="下へスクロール">
+    <span>Scroll</span>
+    <span class="scroll-arrow" aria-hidden="true">▽</span>
+  </a>
+</header>
 
     <input type="search" id="memberSearch" placeholder="メンバー検索..." aria-label="メンバー検索" autocomplete="off">
 
