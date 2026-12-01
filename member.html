@@ -1,43 +1,60 @@
-.<!DOCTYPE html>
-
-<html lang="en" theme="light">
-
+<!DOCTYPE html>
+<html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Mario vs Luigi Online 同好会公式サイト - メンバー紹介
-    </title>
-<style>
-* {
-  box-sizing: border-box;
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mario vs Luigi Online 同好会公式サイト - メンバー紹介</title>
+  <meta name="description" content="Mario vs Luigi Online 同好会(MVLO同好会)の所属メンバー紹介ページです。">
+  <meta name="theme-color" content="#1e3c72">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MVLO 同好会 所属メンバー">
+  <meta property="og:description" content="Mario vs Luigi Online 同好会公式サイト">
+  <script>document.documentElement.classList.add("js");</script>
+  <style>
+:root {
+  --main: #1e3c72;
+  --main-light: #2a5298;
+  --radius: 12px;
 }
-	
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
   font-family: sans-serif;
   margin: 0;
   background: #f4f6fa;
 }
 
+/* 背景画像(ぼかし)。iOSでも崩れないよう fixed の擬似要素で表示 */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  filter: blur(8px);
+  transform: scale(1.05);
+  background: url("https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1854d251-1f33-4095-88b9-a6b19f7ed5d4.png") center / cover no-repeat;
+}
+
+img { max-width: 100%; height: auto; }
+
 .container {
   width: 100%;
   padding: 20px;
-　overflow-wrap: break-word;
+  overflow-wrap: break-word;
   word-break: break-word;
 }
 
 section {
-  background: white;
+  background: #fff;
   padding: 20px;
   margin: 20px 0;
-  border-radius: 12px;
+  border-radius: var(--radius);
 }
 
-	img {
-  max-width: 100%;
-  height: auto;
-}
-
+/* ---------- ナビ ---------- */
 nav {
   background: rgba(30, 60, 114, 0.7);
   backdrop-filter: blur(10px);
@@ -47,10 +64,7 @@ nav {
   z-index: 1000;
   transition: background 0.3s ease;
 }
-
-nav.scrolled {
-  background: #1e3c72;
-}
+nav.scrolled { background: var(--main); }
 
 .nav-container {
   display: flex;
@@ -59,78 +73,39 @@ nav.scrolled {
 }
 
 .logo {
-  color: white;
+  color: #fff;
   font-weight: bold;
   font-size: 20px;
   text-decoration: none;
 }
 
 .nav-links a {
-  color: white;
+  position: relative;
+  color: #fff;
   margin-left: 20px;
   text-decoration: none;
   font-weight: 500;
 }
-
-.nav-links a:hover {
-  opacity: 0.7;
-}
-
-	html {
-  scroll-behavior: smooth;
-}
-
-	.video-container {
-  position: relative;
-  padding-bottom: 56.25%; /* 16:9 */
-  height: 0;
-  overflow: hidden;
-  border-radius: 12px;
-}
-
-.video-container iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-	.nav-links a {
-  position: relative;
-  color: white;
-  margin-left: 20px;
-  text-decoration: none;
-  font-weight: 500;
-}
-
 .nav-links a::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: -5px;
-  width: 0%;
+  width: 0;
   height: 2px;
-  background: white;
+  background: #fff;
   transition: width 0.3s ease;
 }
+.nav-links a:hover::after,
+.nav-links a.active::after { width: 100%; }
+.nav-links a.active { font-weight: bold; }
 
-.nav-links a:hover::after {
-  width: 100%;
-}
-	
-	.nav-links a.active {
-  font-weight: bold;
-}
-
-.nav-links a.active::after {
-  width: 100%;
-}
-
-	.menu-toggle {
+.menu-toggle {
   display: none;
+  background: none;
+  border: none;
   font-size: 24px;
-  color: white;
+  color: #fff;
   cursor: pointer;
 }
 
@@ -138,37 +113,24 @@ nav.scrolled {
   .nav-links {
     display: none;
     flex-direction: column;
-    background: #1e3c72;
+    background: var(--main);
     position: absolute;
-    top: 60px;
+    top: 100%;
     right: 0;
     width: 200px;
     padding: 20px;
   }
-
-  .nav-links a {
-    margin: 10px 0;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-	.nav-links {
-  display: none;
-}
-
-  .nav-links.show {
-    display: flex;
-  }
+  .nav-links.show { display: flex; }
+  .nav-links a { margin: 10px 0; }
+  .menu-toggle { display: block; }
 }
 
 #backToTop {
   position: fixed;
   bottom: 30px;
   right: 30px;
-  background: #1e3c72;
-  color: white;
+  background: var(--main);
+  color: #fff;
   border: none;
   border-radius: 50%;
   width: 50px;
@@ -176,313 +138,247 @@ nav.scrolled {
   font-size: 20px;
   cursor: pointer;
   display: none;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-}
-
-#backToTop.show {
-  display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
+#backToTop.show { display: flex; }
 
-	.fade-in {
+/* ---------- フェードイン(JS有効時のみ隠す) ---------- */
+.js .fade-in {
   opacity: 0;
   transform: translateY(40px);
-  transition: all 0.8s ease;
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
-
-.fade-in.show {
+.js .fade-in.show {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .fade-in { opacity: 1; transform: none; transition: none; }
 }
 
-/* SNSアイコン */
-
-.sns-icons a{
-display:flex;
-align-items:center;
-gap:8px;
-margin-bottom:10px;
+/* ---------- ページ見出しバナー ---------- */
+.page-hero {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, var(--main), var(--main-light));
+  color: #fff;
+}
+.page-hero h1 {
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  margin: 0;
+}
+.page-hero p {
+  font-size: clamp(1rem, 2.5vw, 1.25rem);
+  opacity: 0.9;
+  margin: 0.8em 0 0;
 }
 
-.sns-icons img{
-width:24px;
-height:24px;
+/* ---------- 検索 ---------- */
+#memberSearch {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  margin: 30px auto;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #555;
+  background: #2a2a2a;
+  color: #fff;
+  font-size: 16px;
+}
+#memberSearch:focus {
+  outline: none;
+  border-color: #00aaff;
+}
+#no-result {
+  text-align: center;
+  color: #666;
 }
 
-.member-grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:30px;
-max-width:1400px;
-margin:auto;
-}
-/* スマホ対応 */
-
-@media (max-width:700px){
-
-.footer-container{
-flex-direction:column;
-text-align:center;
+/* ---------- メンバー一覧 ---------- */
+.member-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1400px;
+  margin: auto;
 }
 
-.footer-column{
-width:100%;
+.member-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  padding: 25px;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #2d2d2d, #1f1f1f);
+  color: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.js .fade-in.member-card {
+  transition: opacity 0.8s ease, transform 0.4s ease, box-shadow 0.25s ease;
+}
+.member-card[hidden] { display: none; }  /* 検索で非表示 */
+
+.member-card:hover,
+.js .fade-in.member-card.show:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
 }
 
-.members{
-padding:40px 20px;
+.icon-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.icon-row img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
-.member-grid{
-grid-template-columns:1fr;
+.member-card h3 {
+  margin: 6px 0 10px;
+  font-size: 20px;
+  text-align: center;
 }
 
+.description {
+  margin-top: 10px;
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.6;
 }
 
-/* メンバーカード */
-.member-card{
-background:linear-gradient(180deg,#2d2d2d,#1f1f1f);
-color:white;
-padding:25px;
-border-radius:16px;
-width:100%;
-box-sizing:border-box;
-
-display:flex;
-flex-direction:column;
-
-transition:0.25s;
+.social-links {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
-
-/* ホバー */
-.member-card:hover{
-transform:translateY(-5px);
-box-shadow:0 10px 25px rgba(0,0,0,0.4);
+.social-links a {
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: #444;
+  color: #fff;
+  text-decoration: none;
+  font-size: 13px;
+  transition: background 0.2s;
 }
-
-/* アイコン列 */
-.icon-row{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:8px;
-margin-bottom:12px;
-}
-
-/* アイコン */
-.icon-row img{
-width:60px;
-height:60px;
-object-fit:cover;
-border-radius:50%;
-}
-
-/* 名前 */
-.member-card h3{
-margin:6px 0 10px 0;
-font-size:20px;
-text-align:center;
-}
-
-/* 説明 */
-.description{
-margin-top:10px;
-color:#cccccc;
-font-size:14px;
-line-height:1.6;
-}
-
-/* SNSボタン */
-.social-links{
-margin-top:auto;
-display:flex;
-justify-content:center;
-gap:10px;
-flex-wrap:wrap;
-}
-
-.social-links a{
-background:#444;
-padding:6px 10px;
-border-radius:6px;
-color:white;
-text-decoration:none;
-font-size:13px;
-transition:0.2s;
-}
-
-.social-links a:hover{
-background:#666;
-}
-
-/* スマホ */
-@media (max-width:700px){
-
-.member-grid{
-grid-template-columns:1fr;
-}
-
-}
+.social-links a:hover { background: #666; }
 
 /* 役職バッジ */
-.badge{
-font-size:12px;
-padding:3px 8px;
-border-radius:6px;
-margin-left:6px;
+.badge {
+  margin-left: 6px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+}
+.admin     { background: #ffcc00; color: #000; }
+.moderator { background: #c0c0c0; color: #fff; }
+.dojo      { background: #00bcd4; color: #fff; }
+.member    { background: #666;    color: #fff; }
+
+/* ---------- フッター ---------- */
+.footer {
+  background: #1f1f1f;
+  color: #fff;
+  padding: 40px 20px;
+}
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 1000px;
+  margin: auto;
+}
+.footer-column { width: 250px; margin-bottom: 20px; }
+.footer-column h3 { margin-bottom: 10px; }
+.footer-column ul { list-style: none; padding: 0; }
+.footer-column a { color: #ccc; text-decoration: none; }
+.footer-column a:hover { color: #fff; }
+
+.discord-box { text-align: center; padding: 0 20px; }
+.discord-button {
+  display: inline-block;
+  background: #5865f2;
+  color: #fff;
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.discord-button:hover {
+  background: #4752c4;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-.admin{
-background:#ffcc00;
-color:black;
+.footer-bottom {
+  max-width: 1000px;
+  margin: 20px auto 0;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  text-align: center;
+  color: #aaa;
 }
 
-.moderator{
-background:#c0c0c0;
-color:white;
+/* ---------- レスポンシブ ---------- */
+@media (max-width: 1000px) {
+  .member-grid { grid-template-columns: repeat(2, 1fr); }
 }
-
-.dojo{
-background:#00bcd4;
-color:white;
-}
-
-.member{
-background:#666;
-color:white;
-}
-
-#memberSearch{
-width:100%;
-max-width:400px;
-padding:12px;
-margin:30px auto;
-display:block;
-
-border-radius:10px;
-border:1px solid #555;
-
-background:#2a2a2a;
-color:white;
-
-font-size:16px;
-}
-
-#memberSearch:focus{
-outline:none;
-border:1px solid #00aaff;
-}
-
-.footer{
-background:#1f1f1f;
-color:white;
-padding:40px 20px;
-}
-
-.footer-container{
-display:flex;
-justify-content:space-between;
-max-width:1000px;
-margin:auto;
-flex-wrap:wrap;
-}
-
-.footer-column{
-width:250px;
-margin-bottom:20px;
-}
-
-.footer-column h3{
-margin-bottom:10px;
-}
-
-.footer-column ul{
-list-style:none;
-padding:0;
-}
-
-.footer-column a{
-color:#ccc;
-text-decoration:none;
-}
-
-.footer-column a:hover{
-color:white;
-}
-
-.footer-bottom{
-border-top:1px solid #444;
-margin-top:20px;
-padding-top:10px;
-text-align:center;
-color:#aaa;
-}
-
-.discord-box{
-text-align:center;
-padding:40px 20px;
-}
-
-.discord-button{
-display:inline-block;
-background:#5865F2;
-color:white;
-padding:14px 28px;
-font-size:18px;
-border-radius:8px;
-text-decoration:none;
-transition:0.3s;
-}
-
-.discord-button:hover{
-background:#4752c4;
-transform:scale(1.05);
-box-shadow:0 6px 20px rgba(0,0,0,0.3);
-}
-
-@media (max-width:600px){
-
-.discord-button{
-width:80%;
-font-size:16px;
-}
-
+@media (max-width: 700px) {
+  .member-grid { grid-template-columns: 1fr; }
+  .members { padding: 40px 20px; }
+  .footer-container { flex-direction: column; text-align: center; }
+  .footer-column { width: 100%; }
+  .discord-button { width: 80%; font-size: 16px; }
 }
 </style>
 </head>
 
 <body>
-	<div id="top"></div>
-	<nav>
-  <div class="nav-container">
-     <a href="index.html" class="logo">Mario vs Luigi Online 同好会公式サイト</a>
+  <div id="top"></div>
 
-    <div class="menu-toggle">☰</div>
-
-    <div class="nav-links">
-	　<a href="history.html">沿革</a>
-      <a href="#top">メンバー紹介</a>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">Mario vs Luigi Online 同好会公式サイト</a>
+      <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-links">☰</button>
+      <div class="nav-links" id="nav-links">
+        <a href="history.html">沿革</a>
+        <a href="member.html">メンバー紹介</a>
+      </div>
     </div>
-  </div>
-</nav>
-<div class="container">
-	<div style="text-align:center; padding:60px 20px; background:linear-gradient(135deg,#1e3c72,#2a5298); color:white;">
-  <h1 style="font-size:48px; margin:0;">MVLO 同好会 所属メンバー</h1>
-  <p style="font-size:20px; opacity:0.9;">Mario vs Luigi Online 同好会公式サイト</p>
-</div>
-<input type="text" id="memberSearch" placeholder="メンバー検索..." onkeyup="searchMembers()">
-<section class="members"><div class="member-grid">
+  </nav>
+
+  <main class="container">
+    <header class="page-hero">
+      <h1>MVLO 同好会 所属メンバー</h1>
+      <p>Mario vs Luigi Online 同好会公式サイト</p>
+    </header>
+
+    <input type="search" id="memberSearch" placeholder="メンバー検索..." aria-label="メンバー検索" autocomplete="off">
+
+    <section class="members">
+<div class="member-grid">
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/03a907ad-1d71-4f0e-9fac-6e57234e41c8.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/88527246-6188-4a7f-a461-06a302dd164f.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/d9c6d64d-61db-4ce3-817f-d931be919a00.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/b31f5ca1-b386-44a9-a4f5-a1c9c8b81ffe.jpeg" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1fc516d0-bdbb-4bd6-af82-5c9cd84b6dd3.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5c95bfca-24d5-4a17-a1d5-3f83971cb654.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/69cf9e4a-3cb1-4ebd-8f68-1562976a85db.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/27b22569-6f31-46e2-bc2c-f00ed18d8f71.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/03a907ad-1d71-4f0e-9fac-6e57234e41c8.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/88527246-6188-4a7f-a461-06a302dd164f.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/d9c6d64d-61db-4ce3-817f-d931be919a00.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/b31f5ca1-b386-44a9-a4f5-a1c9c8b81ffe.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1fc516d0-bdbb-4bd6-af82-5c9cd84b6dd3.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5c95bfca-24d5-4a17-a1d5-3f83971cb654.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/69cf9e4a-3cb1-4ebd-8f68-1562976a85db.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/27b22569-6f31-46e2-bc2c-f00ed18d8f71.png" alt="icon">
 </div>
 <h3>
 yuto131 <span class="badge moderator">モデレーター</span><span class="badge member">dojo所属</span>
@@ -498,16 +394,16 @@ yuto131 <span class="badge moderator">モデレーター</span><span class="badg
 <p class="description">
 一言:煽ってきたら絶対に56して煽り返す。</p>
 <div class="social-links">
-<a href="https://youtube.com/@itmeyuto131time" target="_blank">YouTube</a>
+<a href="https://youtube.com/@itmeyuto131time" target="_blank" rel="noopener noreferrer">YouTube</a>
 </div></div>
 
 	
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/dc1a32e4-91b1-40af-a4cc-9213764e9cfa.jpeg" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/97ad8ef2-4fd1-41ac-ae82-a954537363ce.jpeg" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/8ed092bc-367e-49da-ba18-1b9f2bfc3f52.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5c485925-d6c8-454e-ad0e-f988a56b8ba5.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/dc1a32e4-91b1-40af-a4cc-9213764e9cfa.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/97ad8ef2-4fd1-41ac-ae82-a954537363ce.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/8ed092bc-367e-49da-ba18-1b9f2bfc3f52.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5c485925-d6c8-454e-ad0e-f988a56b8ba5.jpeg" alt="icon">
 </div>
 <h3>
 ゆうま(旧まうゆ)
@@ -521,19 +417,18 @@ yuto131 <span class="badge moderator">モデレーター</span><span class="badg
 2026/1/31、大会で決勝進出までいった。一応実力は上がっているので一つ目標達成だねやったね！</p>
 <p class="description">
 か き く い . . . お  前 だ け は マ ジ で 許 さ ん か ら な . . .</p>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/46a5a04d-c6d2-491c-a3a7-7d579d04ed95.gif">
+<img loading="lazy" decoding="async" alt="" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/46a5a04d-c6d2-491c-a3a7-7d579d04ed95.gif">
 </div>
 
 	
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1e46f5e4-3b7e-4419-ab4b-478bbad7799a.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/967b7f2e-d956-421f-b6ec-0a5c909b5159.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/cd9acf1f-ce13-4005-ab16-50037fd6597f.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/9691907c-306a-4834-823b-2c3c406aad61.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1923a70d-a2b8-47c7-9add-c878cdeb70c4.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/f8993e02-7840-4984-bf63-04e427e726e6.png" alt="icon">
-</tr>
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1e46f5e4-3b7e-4419-ab4b-478bbad7799a.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/967b7f2e-d956-421f-b6ec-0a5c909b5159.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/cd9acf1f-ce13-4005-ab16-50037fd6597f.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/9691907c-306a-4834-823b-2c3c406aad61.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1923a70d-a2b8-47c7-9add-c878cdeb70c4.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/f8993e02-7840-4984-bf63-04e427e726e6.png" alt="icon">
 </div>
 <h3>
 yu <span class="badge admin">管理者</span><span class="badge member">dojo所属</span>
@@ -541,16 +436,16 @@ yu <span class="badge admin">管理者</span><span class="badge member">dojo所�
 <p><strong>誕生日:</strong> 11月20日</p>
 <p><strong>特技:</strong> コラ画作り(?)・情報(プログラミング・WEBなど)</p>
 <p class="description">
-メンバーの中でも数少ないYouTube垢を持っている人物。登録者は2026/2/17地点で21人。高速道路やMvLOの動画をあげている。コラ画像では参戦界隈の元祖。そして、乗り鉄、路線図鉄(名古屋の路線網は</span><strong><span>全て覚えた</span></strong><span>(</span><strong><span>はず</span></strong><span>))でもある。なんなら、スマホ没収されて知らん駅に連行されても家に帰れる自信がある。このように幅が広い奴だが、こう見えても学校では学級委員長だ。</span><strong><span>そして、年越し3分前にDojo鯖で顔誤爆をしてしまった伝説を残した。(バカ震えた)</span></strong><span> あと、声出しもした。(</span><s><span>おそらくほぼほぼやらん</span></s><span>) そして、ゆうま氏と同じく恨まれている件。(4割僕の責任)</span></td></p>
+メンバーの中でも数少ないYouTube垢を持っている人物。登録者は2026/2/17地点で21人。高速道路やMvLOの動画をあげている。コラ画像では参戦界隈の元祖。そして、乗り鉄、路線図鉄(名古屋の路線網は<strong><span>全て覚えた</span></strong><span>(</span><strong><span>はず</span></strong><span>))でもある。なんなら、スマホ没収されて知らん駅に連行されても家に帰れる自信がある。このように幅が広い奴だが、こう見えても学校では学級委員長だ。</span><strong><span>そして、年越し3分前にDojo鯖で顔誤爆をしてしまった伝説を残した。(バカ震えた)</span></strong><span> あと、声出しもした。(</span><s><span>おそらくほぼほぼやらん</span></s><span>) そして、ゆうま氏と同じく恨まれている件。(4割僕の責任)</span></p>
 
 <div class="social-links">
-<a href="https://youtube.com/@yu_kousoku_mvlo" target="_blank">YouTube</a><a href="https://x.com/yu_kousoku_mvlo" target="_blank">X</a>
+<a href="https://youtube.com/@yu_kousoku_mvlo" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/yu_kousoku_mvlo" target="_blank" rel="noopener noreferrer">X</a>
 </div></div>
 
 	
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/85eb2e9b-e28d-475f-a5b2-2dbd9b4bd8a5.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/85eb2e9b-e28d-475f-a5b2-2dbd9b4bd8a5.png" alt="icon">
 </div>
 <h3>
 yogult
@@ -561,14 +456,14 @@ yogult
 <span>47Q5も認めるはじプロ仲間である(</span><s><span>他の全員は多分持ってない</span></s><span>) また、47Q5とフレンドになっている。</span></p>
 
 <div class="social-links">
-<a href="https://scratch.mit.edu/users/10AKT27/" target="_blank">Scratch</a>
+<a href="https://scratch.mit.edu/users/10AKT27/" target="_blank" rel="noopener noreferrer">Scratch</a>
 </div></div>
 
 	
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/3e4e9aea-0156-4fff-8b2f-c1fc17cc510d.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/3edd3e0f-6140-47a6-83a4-182d381947f6.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/3e4e9aea-0156-4fff-8b2f-c1fc17cc510d.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/3edd3e0f-6140-47a6-83a4-182d381947f6.png" alt="icon">
 </div>
 <h3>
 sm64 <span class="badge admin">管理者</span><span class="badge member">dojo所属</span>
@@ -579,13 +474,13 @@ sm64 <span class="badge admin">管理者</span><span class="badge member">dojo�
 <span>挨拶が「大ハロー逸見ーマリオーおほほほほほほ」という結構特徴的。そして数少ないyoutube垢を持っている人物(過去に1回年齢制限で消された</span><span class="smartypants">…</span><span>)。2026年1月15日地点でYoutubeのチャンネル登録者数は10人。</span></p>
 
 <div class="social-links">
-<a href="https://www.youtube.com/@sm64_tekinananika" target="_blank">YouTube</a>
+<a href="https://www.youtube.com/@sm64_tekinananika" target="_blank" rel="noopener noreferrer">YouTube</a>
 </div></div>
 
 	
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5feb4366-20ed-49aa-a71b-fd015f8c180c.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5feb4366-20ed-49aa-a71b-fd015f8c180c.png" alt="icon">
 </div>
 <h3>
 takoyaki <span class="badge moderator">モデレーター</span><span class="badge member">dojo所属</span>
@@ -598,13 +493,13 @@ takoyaki <span class="badge moderator">モデレーター</span><span class="bad
 最近思ったこと:ハンマー強すぎて面白く無くなってきたな…なんか…</p>
 
 <div class="social-links">
-<a href="https://youtube.com/@takoyaki-MariovsLuigi" target="_blank">YouTube</a><a href="https://x.com/takoyaki_MvLO" target="_blank">X</a>
+<a href="https://youtube.com/@takoyaki-MariovsLuigi" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://x.com/takoyaki_MvLO" target="_blank" rel="noopener noreferrer">X</a>
 </div></div>
 
 	
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/22937eaa-0aa8-4bc7-9486-05750e8649dc.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/22937eaa-0aa8-4bc7-9486-05750e8649dc.png" alt="icon">
 </div>
 <h3>
 haruyoshi <span class="badge dojo">dojo勢</span>
@@ -615,13 +510,13 @@ haruyoshi <span class="badge dojo">dojo勢</span>
 <strong>現在編集中.../Coming Soon...</strong></p>
 
 <div class="social-links">
-<a href="https://www.youtube.com/@haruyoshi_siritoribattleplayer" target="_blank">YouTube</a>
+<a href="https://www.youtube.com/@haruyoshi_siritoribattleplayer" target="_blank" rel="noopener noreferrer">YouTube</a>
 </div></div>
 
 	
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/33a07da3-8327-43dc-952a-ce9d0e8a67ce.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/33a07da3-8327-43dc-952a-ce9d0e8a67ce.png" alt="icon">
 </div>
 <h3>
 GoomBup <span class="badge member">dojo所属</span>
@@ -638,11 +533,11 @@ GoomBup <span class="badge member">dojo所属</span>
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/6322d31f-bf34-4d8b-9be6-2b6e97a2361d.jpeg" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/b18e7d67-4359-4832-850e-858e1f532a5f.jpeg" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/372be5eb-2bb3-4e36-82f8-e82e7e9004b0.png" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/605feae7-c5db-4320-8377-4bec097a83ba.jpeg" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/7da88d5a-c885-49af-bf5c-fbbb6848316a.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/6322d31f-bf34-4d8b-9be6-2b6e97a2361d.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/b18e7d67-4359-4832-850e-858e1f532a5f.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/372be5eb-2bb3-4e36-82f8-e82e7e9004b0.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/605feae7-c5db-4320-8377-4bec097a83ba.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/7da88d5a-c885-49af-bf5c-fbbb6848316a.jpeg" alt="icon">
 </div>
 <h3>
 【引退】Starry47Q5(旧Player47Q5)
@@ -658,7 +553,7 @@ GoomBup <span class="badge member">dojo所属</span>
 読み方:スターリー47Q5(フォーセブンキューファイブ)</p>
 <p class="description">
 ↓実績↓</p>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/d8fdf8a5-3fec-4407-9c52-e1be1799442d.jpeg">
+<img loading="lazy" decoding="async" alt="" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/d8fdf8a5-3fec-4407-9c52-e1be1799442d.jpeg">
 <p class="description">
 🥉クリアパーセント:28%<br>
 メタナイトカップ 攻撃力アップで57.05<br>
@@ -667,16 +562,16 @@ The アルティメットカップZ 攻撃力アップで4:29.59</p>
 <p class="description">
 <strong><span>47Q5のキャラ</span></strong>
 <span>フライングマリオもどき</span><span> </span><em><span>※命名者ゆきと</span></em></p>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/b18f40c4-ddc7-4d4e-8484-6a8f1de5680f.jpeg">
+<img loading="lazy" decoding="async" alt="" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/b18f40c4-ddc7-4d4e-8484-6a8f1de5680f.jpeg">
 
 <div class="social-links">
-<a href="https://www.nintendo.co.jp/ds/v2gj/index.html" target="_blank">一番好きなゲーム</a>
+<a href="https://www.nintendo.co.jp/ds/v2gj/index.html" target="_blank" rel="noopener noreferrer">一番好きなゲーム</a>
 </div></div>
 
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/6a094c8b-915e-42cd-a97e-3e19ac7ec55f.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/6a094c8b-915e-42cd-a97e-3e19ac7ec55f.png" alt="icon">
 </div>
 <h3>
 budo <span class="badge member">dojo所属</span>
@@ -688,13 +583,13 @@ budo <span class="badge member">dojo所属</span>
 <p class="description">
 budoは視力が悪いのでパソコンの時間が制限されており、下の文章に書いてある時間だけパソコンができる。<br>【パソコンができる時間】<br>6時半から30分<br>8時から30分<br>9時半から30分<br>11時から30分<br>13時から30分<br>14時半から30分<br>16時から30分<br>17時半から30分<br>19時半から30分</p>
 <div class="social-links">
-<a href="https://www.youtube.com/@omokun-room" target="_blank">YouTube</a>
+<a href="https://www.youtube.com/@omokun-room" target="_blank" rel="noopener noreferrer">YouTube</a>
 </div></div>
 
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/89040834-a371-4dd5-b55a-f06918a08533.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/89040834-a371-4dd5-b55a-f06918a08533.png" alt="icon">
 </div>
 <p class="description">
 メインにコックカワサキ、背景にある時計は SEIKO Diskdream RE544B です。</p>
@@ -710,7 +605,7 @@ CLOCK-YOSHI
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5c485925-d6c8-454e-ad0e-f988a56b8ba5.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5c485925-d6c8-454e-ad0e-f988a56b8ba5.jpeg" alt="icon">
 </div>
 <h3>
 舞う湯
@@ -724,7 +619,7 @@ CLOCK-YOSHI
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/7c00f0a4-c492-47c4-adf7-d4348eaddf9f.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/7c00f0a4-c492-47c4-adf7-d4348eaddf9f.png" alt="icon">
 </div>
 <p class="description">
 新しく変えた。やろうと思えば正面絵書けるけどめんどいからぜんぶAI任せ。ちょっと手を加えた所もある。</p>
@@ -735,17 +630,17 @@ CLOCK-YOSHI
 <p><strong>特技:</strong> ピクセルアート 自覚は無いがコラ画像作成</p>
 <p class="description">
 多分こんなかでいちばんマリオオタクであると言えるほどの屈指のマリオ好きの男。マリオに関する情報ならだいたい知ってる。マリオ・マリオと言われたら暴走する。>誰も知らないけど､趣味は音楽を聴くことである。ついでに言うが舞う湯を生み出した張本人である。あと、またしても何も知らない大泉洋タイプの人間だ。よく長文を書く時、ﾕｳﾏｱﾎをいれる謎の習性をもっている｡</p>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/372be5eb-2bb3-4e36-82f8-e82e7e9004b0.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/372be5eb-2bb3-4e36-82f8-e82e7e9004b0.png" alt="icon">
 <p class="description">
 この47Q5のアイコンはゆきと作</p>
 <div class="social-links">
-<a href="https://www.youtube.com/@マリオ好きのゆきと" target="_blank">YouTube</a>
+<a href="https://www.youtube.com/@マリオ好きのゆきと" target="_blank" rel="noopener noreferrer">YouTube</a>
 </div></div>
 
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/dbf6bd86-2489-4fed-a046-a99134bc29fa.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/dbf6bd86-2489-4fed-a046-a99134bc29fa.png" alt="icon">
 </div>
 <h3>
 WiiU
@@ -831,8 +726,8 @@ wanten
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/2138906a-9ca5-4c84-ad82-27dc4be3d91f.jpeg" alt="icon">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/33d3d5db-74d6-418a-ab58-2da60b9eed8c.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/2138906a-9ca5-4c84-ad82-27dc4be3d91f.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/33d3d5db-74d6-418a-ab58-2da60b9eed8c.png" alt="icon">
 </div>
 <h3>
 DojoOSS <span class="badge dojo">dojo勢</span>
@@ -846,7 +741,7 @@ DojoOSS <span class="badge dojo">dojo勢</span>
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/beee4555-168c-4e4e-affa-e934ecec6a8f.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/beee4555-168c-4e4e-affa-e934ecec6a8f.png" alt="icon">
 </div>
 <h3>
 にっしー <span class="badge dojo">dojo勢</span>
@@ -862,7 +757,7 @@ DojoOSS <span class="badge dojo">dojo勢</span>
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/642acd7f-2dd6-4d6c-bb34-3d9b0c9252e5.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/642acd7f-2dd6-4d6c-bb34-3d9b0c9252e5.jpeg" alt="icon">
 </div>
 <h3>
 okome
@@ -890,7 +785,7 @@ nono20486 <span class="badge dojo">dojo勢</span>
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/029d0a8d-7199-4655-be46-7e223f3b60b9.png" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/029d0a8d-7199-4655-be46-7e223f3b60b9.png" alt="icon">
 </div>
 <h3>
 アップル <span class="badge member">dojo所属</span>
@@ -932,7 +827,7 @@ Ryo-ki350
 
 <div class="member-card fade-in">
 <div class="icon-row">
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/185564c1-eff9-44a2-9e59-37fd7f807557.jpeg" alt="icon">
+<img loading="lazy" decoding="async" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/185564c1-eff9-44a2-9e59-37fd7f807557.jpeg" alt="icon">
 </div>
 <h3>
 梨(失踪)
@@ -957,260 +852,127 @@ chaatのためなし
 25年11月03日にchaatにて謝罪した荒らし団のリーダー。3日は「sm64」という名前を使っていたが、その日のうちに「マリオ」という名前に改名した。翌日(4日)に荒らしの被害について謝罪をし、MvLO界隈から引退を表明。その後、一度もchaatに顔を出していない。</p>
 <p class="description">
 荒らし団リーダーとしての指示</p>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/2a085b17-fe51-4167-a006-8725d87bda16.png">
+<img loading="lazy" decoding="async" alt="" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/2a085b17-fe51-4167-a006-8725d87bda16.png">
 <p class="description">
 引退宣言</p>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/6aa2231e-f723-4c54-847c-b0d89be488fd.png">
-</div></section>
+<img loading="lazy" decoding="async" alt="" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/6aa2231e-f723-4c54-847c-b0d89be488fd.png">
 </div>
-	<button id="backToTop">↑</button>
-<footer class="footer">
-<div class="footer-container">
-<div class="footer-column">
-<h3>Mario vs Luigi Online 同好会公式サイト</h3>
-<p>「Mario vs Luigi Online」を楽しむコミュニティ</p>
-<a href="https://ipodtouch0218.itch.io/nsmb-mariovsluigi" target="_blank"><img src="https://cdn2.steamgriddb.com/logo_thumb/7882fa96d3b276cffe67fb3dd5c9deb7.png"></a>
-</div>
-<div class="footer-column">
-<h3>ページ</h3>
-<ul>
-<li><a href="index.html">ホーム</a></li>
-<li><a href="member.html">メンバー</a></li>
-<li><a href="history.html">沿革</a></li>
-<li><a href="regulations.html">憲法(規定)</a></li>
-<li><a href="tournament.html">大会開催の沿革と予定</a></li>
-</ul></div>
-<div class="discord-box">
-<h3>Discordサーバー参加</h3>
-<p>同好会公式Discordはこちら</p>
-<a href="https://discord.gg/mCdQGTxTQy" class="discord-button">
-Discordサーバーに参加
-</a></div>
-<div class="footer-bottom">
-<p>© 2025 Mario vs Luigi Online 同好会</p>
-</div>
-</footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js" integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=" crossorigin="anonymous" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gist-embed/2.6.0/gist-embed.min.js" integrity="sha256-KyF2D6xPIJUW5sUDSs93vWyZm+1RzIpKCexxElmxl8g=" crossorigin="anonymous" defer></script>
-    <script>
-        var markdown = $(".markdown-body");
-        //smooth all hash trigger scrolling
-        function smoothHashScroll() {
-            var hashElements = $("a[href^='#']").toArray();
-            for (var i = 0; i < hashElements.length; i++) {
-                var element = hashElements[i];
-                var $element = $(element);
-                var hash = element.hash;
-                if (hash) {
-                    $element.on('click', function (e) {
-                        // store hash
-                        var hash = this.hash;
-                        if ($(hash).length <= 0) return;
-                        // prevent default anchor click behavior
-                        e.preventDefault();
-                        // animate
-                        $('body, html').stop(true, true).animate({
-                            scrollTop: $(hash).offset().top
-                        }, 100, "linear", function () {
-                            // when done, add hash to url
-                            // (default click behaviour)
-                            window.location.hash = hash;
-                        });
-                    });
-                }
-            }
-        }
+      </div>
+      <p id="no-result" hidden>該当するメンバーがいません。</p>
+    </section>
+  </main>
 
-        smoothHashScroll();
-        var toc = $('.ui-toc');
-        var tocAffix = $('.ui-affix-toc');
-        var tocDropdown = $('.ui-toc-dropdown');
-        //toc
-        tocDropdown.click(function (e) {
-            e.stopPropagation();
-        });
+  <button id="backToTop" type="button" aria-label="ページの先頭へ戻る">↑</button>
 
-        var enoughForAffixToc = true;
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-column">
+        <h3>Mario vs Luigi Online 同好会公式サイト</h3>
+        <p>「Mario vs Luigi Online」を楽しむコミュニティ</p>
+        <a href="https://ipodtouch0218.itch.io/nsmb-mariovsluigi" target="_blank" rel="noopener noreferrer">
+          <img src="https://cdn2.steamgriddb.com/logo_thumb/7882fa96d3b276cffe67fb3dd5c9deb7.png" alt="NSMB - Mario vs Luigi Online ロゴ" loading="lazy" decoding="async">
+        </a>
+      </div>
+      <div class="footer-column">
+        <h3>ページ</h3>
+        <ul>
+          <li><a href="index.html">ホーム</a></li>
+          <li><a href="member.html">メンバー</a></li>
+          <li><a href="history.html">沿革</a></li>
+          <li><a href="regulations.html">憲法(規定)</a></li>
+          <li><a href="tournament.html">大会開催の沿革と予定</a></li>
+        </ul>
+      </div>
+      <div class="discord-box">
+        <h3>Discordサーバー参加</h3>
+        <p>同好会公式Discordはこちら</p>
+        <a href="https://discord.gg/mCdQGTxTQy" class="discord-button" target="_blank" rel="noopener noreferrer">Discordサーバーに参加</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Mario vs Luigi Online 同好会</p>
+    </div>
+  </footer>
 
-        function generateScrollspy() {
-            $(document.body).scrollspy({
-                target: ''
-            });
-            $(document.body).scrollspy('refresh');
-            if (enoughForAffixToc) {
-                toc.hide();
-                tocAffix.show();
-            } else {
-                tocAffix.hide();
-                toc.show();
-            }
-            $(document.body).scroll();
-        }
+  <script>
+(() => {
+  "use strict";
 
-        function windowResize() {
-			if (!markdown.length) return;
-            //toc right
-            var paddingRight = parseFloat(markdown.css('padding-right'));
-            var right = ($(window).width() - (markdown.offset().left + markdown.outerWidth() - paddingRight));
-            toc.css('right', right + 'px');
-            //affix toc left
-            var newbool;
-            var rightMargin = (markdown.parent().outerWidth() - markdown.outerWidth()) / 2;
-            //for ipad or wider device
-            if (rightMargin >= 133) {
-                newbool = true;
-                var affixLeftMargin = (tocAffix.outerWidth() - tocAffix.width()) / 2;
-                var left = markdown.offset().left + markdown.outerWidth() - affixLeftMargin;
-                tocAffix.css('left', left + 'px');
-            } else {
-                newbool = false;
-            }
-            if (newbool != enoughForAffixToc) {
-                enoughForAffixToc = newbool;
-                generateScrollspy();
-            }
-        }
-        $(window).resize(function () {
-            windowResize();
-        });
-        $(document).ready(function () {
-            windowResize();
-            generateScrollspy();
-        });
-
-        //remove hash
-        function removeHash() {
-            window.location.hash = '';
-        }
-
-        var backtotop = $('.back-to-top');
-        var gotobottom = $('.go-to-bottom');
-
-        backtotop.click(function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (scrollToTop)
-                scrollToTop();
-            removeHash();
-        });
-        gotobottom.click(function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (scrollToBottom)
-                scrollToBottom();
-            removeHash();
-        });
-
-        var toggle = $('.expand-toggle');
-        var tocExpand = false;
-
-        checkExpandToggle();
-        toggle.click(function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            tocExpand = !tocExpand;
-            checkExpandToggle();
-        })
-
-        function checkExpandToggle () {
-            var toc = $('.ui-toc-dropdown .toc');
-            var toggle = $('.expand-toggle');
-            if (!tocExpand) {
-                toc.removeClass('expand');
-                toggle.text('Expand all');
-            } else {
-                toc.addClass('expand');
-                toggle.text('Collapse all');
-            }
-        }
-
-        function scrollToTop() {
-            $('body, html').stop(true, true).animate({
-                scrollTop: 0
-            }, 100, "linear");
-        }
-
-        function scrollToBottom() {
-            $('body, html').stop(true, true).animate({
-                scrollTop: $(document.body)[0].scrollHeight
-            }, 100, "linear");
-        }
-		
-window.addEventListener("scroll", function() {
   const nav = document.querySelector("nav");
-  if (window.scrollY > 50) {
-    nav.classList.add("scrolled");
-  } else {
-    nav.classList.remove("scrolled");
-  }
-});
+  const backToTop = document.getElementById("backToTop");
 
-		const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-  let current = "";
-
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop - 100;
-    if (scrollY >= sectionTop) {
-      current = section.getAttribute("id");
-    }
-  });
-
-  navLinks.forEach(a => {
-    a.classList.remove("active");
-    if (a.getAttribute("href") === "#" + current) {
-      a.classList.add("active");
-    }
-  });
-});
-
-	document.addEventListener("DOMContentLoaded", () => {
-    const toggle = document.querySelector(".menu-toggle");
-    const navMenu = document.querySelector(".nav-links");
-
-    toggle.addEventListener("click", () => {
-      navMenu.classList.toggle("show");
+  /* スクロール時: ナビの色 / ↑ボタン */
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY;
+      nav.classList.toggle("scrolled", y > 50);
+      backToTop.classList.toggle("show", y > 300);
+      ticking = false;
     });
-  });	
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
-		const fadeElements = document.querySelectorAll(".fade-in");
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
 
-window.addEventListener("scroll", () => {
-  fadeElements.forEach(el => {
-    const elementTop = el.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight;
+  /* スマホ用メニュー */
+  const toggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+  toggle.addEventListener("click", () => {
+    const open = navLinks.classList.toggle("show");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
 
-    if (elementTop < windowHeight - 100) {
-      el.classList.add("show");
+  /* 現在ページのリンクを強調 */
+  const current = location.pathname.split("/").pop() || "index.html";
+  navLinks.querySelectorAll("a").forEach((a) => {
+    if (a.getAttribute("href") === current) {
+      a.classList.add("active");
+      a.setAttribute("aria-current", "page");
     }
   });
-});
 
-function searchMembers() {
+  /* フェードイン(IntersectionObserver) */
+  const fades = document.querySelectorAll(".fade-in");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("show");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { rootMargin: "0px 0px -60px 0px" }
+    );
+    fades.forEach((el) => io.observe(el));
+  } else {
+    fades.forEach((el) => el.classList.add("show"));
+  }
 
-let input = document.getElementById("memberSearch").value.toLowerCase();
-let cards = document.querySelectorAll(".member-card");
+  /* メンバー検索(名前で絞り込み) */
+  const input = document.getElementById("memberSearch");
+  const cards = [...document.querySelectorAll(".member-card")];
+  const noResult = document.getElementById("no-result");
 
-cards.forEach(card => {
-
-let name = card.querySelector("h3").textContent.toLowerCase();
-
-if(name.includes(input)){
-card.style.display="block";
-}else{
-card.style.display="none";
-}
-
-});
-
-}
-
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    let hits = 0;
+    cards.forEach((card) => {
+      const name = card.querySelector("h3").textContent.toLowerCase();
+      const hit = name.includes(q);
+      card.hidden = !hit;          // style.display を直接書き換えず hidden 属性で切替
+      if (hit) hits++;
+    });
+    noResult.hidden = hits > 0;
+  });
+})();
 </script>
-		
 </body>
-
 </html>
-
