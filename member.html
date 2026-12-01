@@ -15,6 +15,7 @@
   --main: #1e3c72;
   --main-light: #2a5298;
   --radius: 12px;
+　--nav-h: 56px;
 }
 
 * { box-sizing: border-box; }
@@ -370,6 +371,44 @@ nav.scrolled { background: var(--main); }
   .hero-text > * { opacity: 1; animation: none; }
 }
 
+/* ---------- 下へスクロールの矢印 ---------- */
+.scroll-down {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  animation: scroll-in 1s ease 1.8s forwards;
+}
+.scroll-arrow {
+  font-size: 22px;
+  animation: arrow-bounce 1.6s ease-in-out 2.8s infinite;
+}
+
+@keyframes scroll-in {
+  to { opacity: 1; }
+}
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* リンク先がナビの下に隠れないように */
+#content { scroll-margin-top: var(--nav-h); }
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-down { opacity: 1; animation: none; }
+  .scroll-arrow { animation: none; }
+}
 </style>
 </head>
 
@@ -398,7 +437,7 @@ nav.scrolled { background: var(--main); }
   </a>
 </header>
 
-  <main class="container">
+  <main class="container id="content">
     <input type="search" id="memberSearch" placeholder="メンバー検索..." aria-label="メンバー検索" autocomplete="off">
 
     <section class="members">
