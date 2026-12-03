@@ -1,43 +1,45 @@
 <!DOCTYPE html>
-
-<html lang="en" theme="light">
-
+<html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>
-        Mario vs Luigi Online 同好会公式サイト - 沿革
-    </title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>沿革 | Mario vs Luigi Online 同好会公式サイト</title>
+<meta name="description" content="Mario vs Luigi Online 同好会の沿革ページ。2025年7月の発足から現在までの出来事をまとめています。">
+<meta name="theme-color" content="#1e3c72">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Mario vs Luigi Online 同好会公式サイト">
+<meta property="og:title" content="沿革 | Mario vs Luigi Online 同好会公式サイト">
+<meta property="og:description" content="Mario vs Luigi Online 同好会の沿革ページ。2025年7月の発足から現在までの出来事をまとめています。">
+<script>document.documentElement.classList.add('js');</script>
 <style>
-* {
-  box-sizing: border-box;
-}
-	
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
-  font-family: sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  line-height: 1.7;
   margin: 0;
   background: #f4f6fa;
 }
 
-.container {
-  width: 100%;
-  padding: 20px;
-  overflow-wrap: break-word;
-  word-break: break-word;
+/* 背景画像(画面に固定・ぼかし付き) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  filter: blur(8px);
+  transform: scale(1.05); /* ぼかしで端が透けないよう少し拡大 */
+  background: url("https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1854d251-1f33-4095-88b9-a6b19f7ed5d4.png") center / cover no-repeat;
 }
 
-section {
-  background: white;
-  padding: 20px;
-  margin: 20px 0;
-  border-radius: 12px;
-}
+img { max-width: 100%; height: auto; }
 
-	img {
-  max-width: 100%;
-  height: auto;
-}
+h2, h3 { scroll-margin-top: 80px; }
 
+/* ---------- ナビゲーション ---------- */
 nav {
   background: rgba(30, 60, 114, 0.7);
   backdrop-filter: blur(10px);
@@ -47,10 +49,7 @@ nav {
   z-index: 1000;
   transition: background 0.3s ease;
 }
-
-nav.scrolled {
-  background: #1e3c72;
-}
+nav.scrolled { background: #1e3c72; }
 
 .nav-container {
   display: flex;
@@ -66,73 +65,35 @@ nav.scrolled {
 }
 
 .nav-links a {
-  color: white;
-  margin-left: 20px;
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.nav-links a:hover {
-  opacity: 0.7;
-}
-
-	html {
-  scroll-behavior: smooth;
-}
-
-.video-container{
-position:relative;
-padding-bottom:56.25%;
-height:0;
-overflow:hidden;
-border-radius:12px;
-max-width:600px;
-max-height:400px;
-margin:20px auto;
-}
-
-.video-container iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-
-	.nav-links a {
   position: relative;
   color: white;
   margin-left: 20px;
   text-decoration: none;
   font-weight: 500;
 }
+.nav-links a:hover { opacity: 0.7; }
 
 .nav-links a::after {
   content: "";
   position: absolute;
   left: 0;
   bottom: -5px;
-  width: 0%;
+  width: 0;
   height: 2px;
   background: white;
   transition: width 0.3s ease;
 }
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after { width: 100%; }
+.nav-links a[aria-current="page"] { font-weight: bold; }
 
-.nav-links a:hover::after {
-  width: 100%;
-}
-	
-	.nav-links a.active {
-  font-weight: bold;
-}
-
-.nav-links a.active::after {
-  width: 100%;
-}
-
-	.menu-toggle {
+.menu-toggle {
   display: none;
+  background: none;
+  border: 0;
+  padding: 0;
   font-size: 24px;
+  line-height: 1;
   color: white;
   cursor: pointer;
 }
@@ -143,28 +104,187 @@ margin:20px auto;
     flex-direction: column;
     background: #1e3c72;
     position: absolute;
-    top: 60px;
+    top: 100%;
     right: 0;
     width: 200px;
     padding: 20px;
   }
-
-  .nav-links a {
-    margin: 10px 0;
-  }
-
-  .menu-toggle {
-    display: block;
-  }
-
-	.nav-links {
-  display: none;
+  .nav-links.show { display: flex; }
+  .nav-links a { margin: 10px 0; }
+  .menu-toggle { display: block; }
 }
 
-  .nav-links.show {
-    display: flex;
-  }
+/* ---------- ヒーロー ---------- */
+/* ---------- ヒーロー(indexと同じ全画面) ---------- */
+:root { --main: #1e3c72; --nav-h: 64px; }
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  color: #fff;
+  /* 暗いオーバーレイを重ねて文字を読みやすくする */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/a7080b18-5183-4ef4-964d-173c30b2963a.png") center / cover no-repeat;
 }
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  margin: 0 0 0.5em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.hero p { font-size: clamp(1rem, 2.5vw, 1.4rem); margin: 0; }
+
+/* 文字を順番にフェードイン */
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-text > * { opacity: 0; animation: hero-fade 1s ease forwards; }
+.hero-text h1 { animation-delay: 0.3s; }
+.hero-text p  { animation-delay: 0.9s; }
+
+/* 下へスクロールの矢印 */
+.scroll-down {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  animation: scroll-in 1s ease 1.6s forwards;
+}
+.scroll-arrow { font-size: 22px; animation: arrow-bounce 1.6s ease-in-out 2.6s infinite; }
+@keyframes scroll-in { to { opacity: 1; } }
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* リンク先がナビの下に隠れないように */
+#content { scroll-margin-top: var(--nav-h); }
+
+/* ---------- 年・月の見出し(indexのカード見出しと同じ帯 → 文字の順にフェードイン) ---------- */
+#y2025, [id^="m2025"] { --accent: #2b7cff; }
+#y2026, [id^="m2026"] { --accent: #c96a00; }
+
+.timeline-title {
+  position: relative;
+  margin: 1.6em 0 0.6em;
+  padding: 0.35em 0.8em;
+  font-size: 1.15rem;
+  color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+h2.timeline-title {
+  margin-top: 0.4em;
+  padding: 0.5em 0.8em;
+  font-size: 1.6rem;
+}
+.timeline-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent, var(--main));
+}
+.timeline-title span { position: relative; display: inline-block; }
+
+.js .timeline-title::before { transform: scaleX(0); transform-origin: left; }
+.js .timeline-title span { opacity: 0; }
+.js .timeline-title.show::before { animation: title-wipe 0.6s ease 0.2s forwards; }
+.js .timeline-title.show span { animation: title-text 0.5s ease 0.6s forwards; }
+
+@keyframes title-wipe { to { transform: scaleX(1); } }
+@keyframes title-text {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text > * { opacity: 1; animation: none; }
+  .scroll-down { opacity: 1; animation: none; }
+  .scroll-arrow { animation: none; }
+  .js .timeline-title::before { transform: none; }
+  .js .timeline-title span { opacity: 1; }
+  .js .timeline-title.show::before,
+  .js .timeline-title.show span { animation: none; }
+}
+
+/* ---------- 本文 ---------- */
+.container {
+  width: min(960px, calc(100% - 24px));
+  margin: 24px auto;
+  padding: 20px 28px;
+  background: rgba(255, 255, 255, 0.93); /* 背景画像の上でも文字が読めるように */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 16px; }
+}
+
+blockquote {
+  background: #f8f9fc;
+  border-left: 6px solid #1e3c72;
+  padding: 18px 22px;
+  margin: 25px 0;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  line-height: 1.6;
+}
+blockquote p { margin: 0; }
+
+.starry { max-width: min(450px, 100%); height: auto; }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { border-collapse: collapse; width: 100%; background: white; }
+th, td { border: 1px solid #ccd3e0; padding: 10px 14px; text-align: left; }
+th { background: #eef1f8; }
+
+.video-container {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.video-container iframe { width: 100%; height: 100%; border: 0; }
+
+.warning {
+  background: #fff8e1;
+  border: 2px solid #ff9800;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+/* ---------- アニメーション ---------- */
+.js .fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.js .fade-in.show { opacity: 1; transform: none; }
 
 #backToTop {
   position: fixed;
@@ -179,656 +299,614 @@ margin:20px auto;
   font-size: 20px;
   cursor: pointer;
   display: none;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
 }
+#backToTop.show { display: flex; align-items: center; justify-content: center; }
 
-#backToTop.show {
+/* ---------- フッター ---------- */
+.footer { background: #1f1f1f; color: #fff; padding: 40px 20px; }
+
+.footer-container {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+.footer-column { width: 220px; margin-bottom: 20px; }
+.footer-column h3 { margin: 0 0 10px; }
+.footer-column ul { list-style: none; padding: 0; margin: 0; }
+.footer-column li + li { margin-top: 6px; }
+.footer-column a { color: #ccc; text-decoration: none; }
+.footer-column a:hover { color: #fff; }
+.footer-column img { max-height: 80px; width: auto; }
+
+.discord-box, .youtube-box { text-align: center; }
+
+.footer-column .discord-button,
+.footer-column .youtube-button {
+  display: block;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.footer-column .discord-button { background: #5865f2; }
+.footer-column .youtube-button { background: #ff0000; }
+.footer-column .discord-button:hover { background: #4752c4; }
+.footer-column .youtube-button:hover { background: #cc0000; }
+.footer-column .discord-button:hover,
+.footer-column .youtube-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
 }
 
-	.fade-in {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: all 0.8s ease;
+.footer-bottom {
+  max-width: 1000px;
+  margin: 20px auto 0;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  text-align: center;
+  color: #aaa;
 }
 
-.fade-in.show {
-  opacity: 1;
-  transform: translateY(0);
+@media (max-width: 700px) {
+  .footer-container { flex-direction: column; text-align: center; }
+  .footer-column { width: 100%; }
+  .footer-column .discord-button,
+  .footer-column .youtube-button { width: 80%; margin: 0 auto; }
 }
 
-.footer{
-background:#1f1f1f;
-color:white;
-padding:40px 20px;
-}
-
-.footer-container{
-display:flex;
-justify-content:space-between;
-max-width:1000px;
-margin:auto;
-flex-wrap:wrap;
-}
-
-.footer-column{
-width:250px;
-margin-bottom:20px;
-}
-
-.footer-column h3{
-margin-bottom:10px;
-}
-
-.footer-column ul{
-list-style:none;
-padding:0;
-}
-
-.footer-column a{
-color:#ccc;
-text-decoration:none;
-}
-
-.footer-column a:hover{
-color:white;
-}
-
-.footer-bottom{
-border-top:1px solid #444;
-margin-top:20px;
-padding-top:10px;
-text-align:center;
-color:#aaa;
-}
-
-/* SNSアイコン */
-
-.sns-icons a{
-display:flex;
-align-items:center;
-gap:8px;
-margin-bottom:10px;
-}
-
-.sns-icons img{
-width:24px;
-height:24px;
-}
-
-/* スマホ対応 */
-
-@media (max-width:700px){
-
-.footer-container{
-flex-direction:column;
-text-align:center;
-}
-
-.footer-column{
-width:100%;
-}
-
-}
-
-.warning{
-background:#fff8e1;
-border:2px solid #ff9800;
-padding:15px;
-border-radius:10px;
-font-weight:bold;
-}
-
-.discord-box{
-text-align:center;
-padding:40px 20px;
-}
-
-.discord-button{
-display:inline-block;
-background:#5865F2;
-color:white;
-padding:14px 28px;
-font-size:18px;
-border-radius:8px;
-text-decoration:none;
-transition:0.3s;
-}
-
-.discord-button:hover{
-background:#4752c4;
-transform:scale(1.05);
-box-shadow:0 6px 20px rgba(0,0,0,0.3);
-}
-
-@media (max-width:600px){
-
-.discord-button{
-width:80%;
-font-size:16px;
-}
-
-}
-
-blockquote{
-background:#f8f9fc;
-border-left:6px solid #1e3c72;
-padding:18px 22px;
-margin:25px 0;
-border-radius:10px;
-box-shadow:0 3px 10px rgba(0,0,0,0.05);
-line-height:1.6;
-}
-
-.starry{
-width:450px;
-height:auto;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .js .fade-in { opacity: 1; transform: none; }
 }
 </style>
 </head>
 
 <body>
-	<div id="top"></div>
-	<nav>
+<nav aria-label="メインメニュー">
   <div class="nav-container">
     <a href="index.html" class="logo">Mario vs Luigi Online 同好会公式サイト</a>
-
-    <div class="menu-toggle">☰</div>
-
-    <div class="nav-links">
-	　<a href="#top">沿革</a>
+    <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="history.html" aria-current="page">沿革</a>
       <a href="member.html">メンバー紹介</a>
     </div>
   </div>
 </nav>
-	<div style="text-align:center; padding:60px 20px; background:linear-gradient(135deg,#1e3c72,#2a5298); color:white;">
-  <h1 style="font-size:48px; margin:0;">沿革</h1>
-  <p style="font-size:20px; opacity:0.9;">Mario vs Luigi Online 同好会公式サイト</p>
-</div>
-<div class="container">
-<h2 id="2025" data-id="【2025年】" class="fade-in"><a class="anchor hidden-xs" href="#【2025年】" title="【2025年】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【2025年】</span></h2><hr><h3 id="202507" data-id="【7月】"><a class="anchor hidden-xs" href="#【7月】" title="【7月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【7月】</span></h3><ul>
-<li><strong><span>7月中旬　ブラウザチャットにて｢</span><em><span>MvL</span></em><span>｣ルームが公開。現在のメンバーがほぼ集まる。</span></strong></li>
-</ul><h3 id="202508" data-id="【8月】" class="fade-in"><a class="anchor hidden-xs" href="#【8月】" title="【8月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【8月】</span></h3><ul>
-<li><strong><span>8月29日　メンバーのsm64になりすました荒らし(通称:猿ニキ)がブラウザチャットを襲撃する。</span></strong></li>
-</ul><blockquote>
-<p><span>荒らしの発言</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/fafdde01-e278-4808-b4a3-1c8742ff4239.png"></p>
-</blockquote><p><span>また、この頃から荒らしがエスカレートする。</span></p><h3 id="202509" data-id="【9月】" class="fade-in"><a class="anchor hidden-xs" href="#【9月】" title="【9月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【9月】</span></h3><ul>
-<li><strong><span>9月7日、sm64氏の情報によりゆうま氏が初の荒らし予報を発表。</span></strong></li>
-</ul><blockquote>
-<p><span>ほぼ当たっていた予報</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/477a49a1-231d-4c17-a991-7fc9cec0b23c.png"></p>
-</blockquote><ul>
-<li><span>9月8日、梨氏(失踪)が</span><strong><span>荒らしを撃退</span></strong><span>したことによりMVPになる。</span></li>
-</ul><blockquote>
-<p><span>撃退された荒らしの様子(画質悪いが許してくれ)</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/30f388f8-f513-44b6-9a1c-e9ee1cfa6ae0.jpeg"></p>
-</blockquote><ul>
-<li><span>9月10日、</span><strong><span>初の荒らし警報</span></strong><span>が発表される。</span></li>
-<li><span>9月13日、</span><strong><span>初の荒らし緊急特別警報</span></strong><span>が発表される。</span></li>
-<li><span>9月14日、</span><strong><span>初の荒らし特別警報</span></strong><span>が発表される。</span></li>
-<li><span>9月25日、yu氏がyoutubeにてMvLショート動画を初投稿。</span></li>
-<li><span>9月28日、yu氏が参戦コラ画像を作る。その後、グループ内に広まり、現在(2025年11月25日地点)は140近い画像数となった。</span></li>
-<li><span>9月29日、yu氏が25日に投稿したショートが1万再生を超える。</span>
-<div class="video-container">
-<iframe src="https://www.youtube.com/embed/t61l5zH8Ho4" title="伝説のショート" frameborder="0" allowfullscreen></iframe>
-</div></li>
-</ul><h3 id="202510" data-id="【10月】" class="fade-in"><a class="anchor hidden-xs" href="#【10月】" title="【10月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【10月】</span></h3><ul>
-<li><strong><span>10月4日、荒らし対策のためPlayer47Q5氏により現在のchaat部屋が開かれ、ブラウザチャットから順次移行した。</span></strong><br>
-<span>本当の目的はまったく違うが。本当の目的とは？</span><em><span>by yuto131</span></em></li>
-<li><strong><span>10月6日、sm64氏がDiscordサーバー「MvLO仲よい組」を建てる。</span></strong></li>
-<li><span>10月13日、yuto氏がグループ内でマイクラマルチプレイを建てる。(ただし、学校のタブレットのため26年3月にはデータが消滅する。(何しとんねん。))</span></li>
-<li><span>10月18日、sm64氏がyuto氏の後継としてマイクラマルチプレイを建てる。</span></li>
-<li><strong><span>10月25日、47Q5氏がDiscordサーバー「MvLサーバー」を建てる。</span></strong><br>
-<span>というかDiscordだけでいいやろ。</span></li>
-<li><span>10月27日、MvLO本家にてWiiUの偽が初出現。（即BAN）</span></li>
-</ul><h3 id="202511" data-id="【11月】" class="fade-in"><a class="anchor hidden-xs" href="#【11月】" title="【11月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【11月】</span></h3><ul>
-<li><span>11月3日、荒らし団のリーダーがchaatにて謝罪。</span></li>
-<li><span>11月6日、takoyaki氏のyoutubeチャンネル登録者数が30人を突破。</span></li>
-<li><span>11月11日、takoyaki氏によりMvLOMod「takoyakiMod」が公開される。</span><strong><span>しかし、まだbeta版である。</span></strong></li>
-<li><span>11月18日、</span><strong><span>メンバー全員が移行完了</span></strong><span>した。しかし、Player47Q5氏はブラウザチャット民がいなくなったことになげき悲しんでいる。</span><br>
-<span>(俺はブラウザチャットとchaat並行使用してもいいと思う by budo)</span><br>
-<span>(上の意見に同意の意 </span><em><span>by yu</span></em><span>)</span><br>
-<span>(上に同じく</span><em><span>by yuto131</span></em><span>)</span><br>
-<span>(結局そうなったやん </span><em><span>by yu</span></em><span>)</span></li>
-<li><span>11月22日、47Q5氏の発言により</span><strong><span>Chaat閉鎖危機</span></strong><span>が勃発。一時パスワード閉鎖が行われたが、yu氏が突破。その後、ゆうま氏、yuto氏、ゆきと氏、yu氏、sm64氏が反発し、ルーム閉鎖されずに終結した。</span><br>
-<em><span>(実はゆきとは何も知らない上そもそも居なかった。)</span></em></li>
-</ul><blockquote>
-<p><span>事の発端の発言</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1edc4550-1e58-4e95-88c0-87e3c2c46951.jpeg"><br>
-<span>元はと言えばアイコンつけないchaatが悪いんだから…</span></p>
-</blockquote><ul>
-<li><span>11月24日、当Wikiをyu氏が創設。</span></li>
-<li><span>11月30日、chaatの人数が初めて20人を超える(サブあり)。</span></li>
-</ul><blockquote>
-<p><span>突破の瞬間</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/d0f267ed-83b2-4120-8f58-4703f6cc8fa7.png"><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/f2dea3d2-4663-4591-ae82-a21103ad3d61.png"></p>
-</blockquote><h3 id="202512" data-id="【12月】" class="fade-in"><a class="anchor hidden-xs" href="#【12月】" title="【12月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【12月】</span></h3><ul>
-<li><span>12月初頭、この頃からMvLchaatの</span><strong><span>過疎化</span></strong><span>(前に比べて1日を通し人が少ないこと)が進む。</span></li>
-<li><span>12月2日、同好会内の初の大会が47Q5氏によって開催される。参加者は47Q5氏、yu氏、ゆうま氏、yogult氏、yuto氏、takoyaki氏、sm64氏の7名。(<a href="tournament.html">詳しくは大会の沿革を参照</a>)</span></li>
-<li><span>12月14日、DotJP氏がメンバーに加わる。</span></li>
-<li><span>12月17日、DotJP氏により</span><strong><span>マイクラサーバー</span></strong><span>が建てられた。</span></li>
-<li><span>12月20日、47Q5氏の</span><strong><span>ブラウザチャット位置づけ案</span></strong><span>により</span><strong><span>第一回総投票</span></strong><span>が実施された。(~21日)</span></li>
-</ul><blockquote>
-<p><span>投票受付中の画像</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/99962de6-2c3a-4a01-9e61-84c721600dcf.png"></p>
-</blockquote><ul>
-<li><span>12月21日、</span><strong><span>第一回総投票</span></strong><span>の開票結果が発表。</span><strong><span>ブラウザチャットとchaatを両立させる案</span></strong><span>に決した。この結果を受けて、47Q5氏は</span><strong><span>2週間に1度のみchaatで話すこと</span></strong><span>を発表した。ブラウザチャットは何回でもくる。　ブラウザチャットに行っても誰もいないしくる意味ないのかな</span><span class="smartypants">…</span><span> </span><em><span>by yuto131</span></em></li>
-</ul><blockquote>
-<p><span>開票結果</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/de5b3537-e9fa-4ea0-b84b-5a256b3efe6c.png"></p>
-</blockquote><blockquote>
-<p><span>声明文</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/e6447a6b-5269-4209-aa04-bedde0fe0196.png"><br>
-<span>本当に裏切られたかも </span><em><span>by Player47Q5</span></em><br>
-<span>これは裏切りではない気が</span><span class="smartypants">…</span><span> </span><em><span>by yuto131</span></em><br>
-<span>てかなんならおめぇの方が裏切ってね </span><em><span>by ゆきと</span></em></p>
-</blockquote><ul>
-<li><span>12月25日、takoyaki氏のyoutubeチャンネル登録者数が40人を突破。</span></li>
-<li><strong><span>12月27日、sm64になりすました荒らし「a」「sm64サブ」がブラウザチャットに出現。英語で暴言を吐いており、sm64氏のサブ垢のIDを使っていた。</span></strong></li>
-</ul><blockquote>
-<p><span>荒らしの様子(下)</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/deafb98a-f31d-4508-8965-d2d6de5d99e4.png"><br>
-<span>【日本語訳】</span><br>
-<span>yu:何言ってるの?</span><br>
-<span>a:くたばれ。</span></p>
-</blockquote><ul>
-<li><strong><span>12月28日、sm64になりすました荒らし「sm64」がブラウザチャットに再び出現。危害は今のところなく、ID不明。</span></strong></li>
-<li><span>12月31日、</span><strong><span>Dojo鯖の方々がchaatに訪れる。</span></strong><span> yu氏がDojo鯖にて顔を誤爆してしまう事件が発生。そうして年を越した。</span></li>
-</ul><h2 id="2026" data-id="【2026年】" class="fade-in"><a class="anchor hidden-xs" href="#【2026年】" title="【2026年】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【2026年】</span></h2><hr><h3 id="202601" data-id="【1月】" class="fade-in"><a class="anchor hidden-xs" href="#【1月】" title="【1月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【1月】</span></h3><ul>
-<li><span>1月1日、午前1:56頃 Dojo大移動(グレート・マイグレーション)が発生した。この影響でchaatにDojo勢が押し寄せ、深夜帯にも関わらず一時12人を超えた。最初荒らしかと思った</span><span class="smartypants">…</span><span> </span><em><span>by yuto131</span></em><span> </span><strong><span>MvLO同好会特設サイト「MvLO同好会戦記」</span></strong><span> がDotJP氏により公開された。yu氏が新参勢では初の声出しをした。</span><br>
-<strong><a href="https://cheery-klepon-252037.netlify.app/" target="_blank" rel="noopener"><span>MvLO同好会戦記 DotJPさん作</span></a></strong><span> ←これ続きできたら見たい </span><em><span>by yuto131</span></em><span> 一応俺出てるけど事実と異なるし名前だけで登場人物扱いすらされてなくて泣きたい。 </span><em><span>by ゆきと</span></em><br>
-<strong><a href="https://guileless-brigadeiros-a91c4b.netlify.app/" target="_blank" rel="noopener"><span>NSMB MvLO 知識検定 DotJPさん作</span></a></strong><span> ←一応おれ出てるけどブレフィンに関しては解析したのBGMだけだし出てんのこれだけだから泣きたい </span><em><span>by Starry47Q5</span></em><br>
-<strong><a href="https://jocular-jelly-730bb8.netlify.app/" target="_blank" rel="noopener"><span>takoyakiさん専用クイズ DotJPさん作</span></a></strong><br>
-<strong><a href="https://kentei.cc/k/1847791/?owner=1" target="_blank" rel="noopener"><span>47Q5検定 Starry47Q5さん作</span></a></strong><br>
-<strong><a href="https://kentei.cc/k/1847785/?owner=1" target="_blank" rel="noopener"><span>マリドン発売日検定 Starry47Q5さん作</span></a></strong><span> ←なんか勝手にレゴの画像つけられてるんだが </span><em><span>by 作者</span></em></li>
-</ul><blockquote>
-<p><span>Dojo大移動(5分間の亡命)</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/826338d1-5204-4a73-9263-1451d6249be3.jpeg"></p>
-</blockquote><ul>
-<li><span>1月5日、</span><strong><span>かきくい氏がtakoyakiによって(自慢)メンバーとして加わった。47Q5氏が「ポチと！ヨッシーウールワールド」を完全クリアする。</span></strong><br>
-<a href="https://d.kuku.lu/k85hexfdv" target="_blank" rel="noopener"><span>完全クリアの画像(7枚あるのでファイルなう)</span></a><br>
-<span>ブラウザチャット調査隊(色々な部屋に調査しに行く調査隊)が発足する。</span><br>
-<span>当wikiの文字数が10000文字を突破。</span><br>
-<span>HackHDにWikiがDL用として追加される。</span></li>
-<li><span>1月6日、47Q5氏がスーパーマリオメーカー2でいいね900を達成する。sm64氏のチャンネル登録者が10人を突破。</span></li>
-</ul><blockquote>
-<p><span>いいね900の画像</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/f527e8bf-7393-4b22-bd17-8097abd4b017.jpeg" class="starry"></em></p>
-</blockquote><ul>
-<li><span>1月7日、chaat部屋の名前が「</span><strong><span>NSMB - Mario vs Luigi Online &amp; Minecraft同好会 + 臨時地震情報伝達局</span></strong><span>」となった。</span></li>
-<li><span>1月17日、47Q5特設サイト(笑)が公開された。</span><br>
-<a href="https://mimemo.io/m/agmD4p1q9rGRjYz" target="_blank" rel="noopener"><span>47Q5戦記</span></a><br>
-<strong><span>47Q5氏が星のカービィディスカバリーNintendo Switch 2 Edition + スターリーワールドの○○○○○○○○○○○○○○○○(ネタバレ防止のため伏字)をクリアしてしまう。</span></strong></li>
-</ul><blockquote>
-<p><span>クリアの証拠(タイムだけなのはネタバレ防止のため)</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/bdb95669-920f-4974-ab6d-1cb62eed41e5.jpeg" class="starry"></p>
-</blockquote><p><span>これでみんなに認めてもらえる… </span><em><span>by Starry47Q5</span></em><br>
-<span>おれの存在（感）がどんどん薄れていく… </span><em><span>by G.B.</span></em><span> ←偉業を成し遂げたら？ </span><em><span>by Starry47Q5</span></em><br>
-<span>最初から認めてるよ　</span><em><span>by yuto131</span></em></p><ul>
-<li><span>1月19日、当wikiがyu氏によって大きく更新される。当wikiが15000文字を突破。</span></li>
-<li><span>1月24日、</span><strong><span>47Q5氏が星のカービィ　スターアライズのThe アルティメットチョイスの「極辛ピンチ味」をクリアしてしまう。</span></strong></li>
-</ul><blockquote>
-<p><span>クリアの画像</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/06d2122a-a83c-4c96-ab91-29b7f4735424.jpeg" class="starry"><br>
-<span>その次のS辛は超きついけど100%クリアには必要だよ </span><em><span>by Starry47Q5</span></em></p>
-</blockquote><ul>
-<li><span>1月27日、</span><strong><span>47Q5氏が星のカービィスターアライズを100%クリアする。</span></strong></li>
-</ul><blockquote>
-<p><span>100%クリアの画像</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/0386b562-1207-40e4-8337-cd25a2eb2baa.jpeg" class="starry"></span><br>
-<span>貴重な3日間をS辛に費やした </span><em><span>by Starry47Q5</span></em></p>
-</blockquote><h3 id="202602" data-id="【2月】" class="fade-in"><a class="anchor hidden-xs" href="#【2月】" title="【2月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【2月】</span></h3><ul>
-<li>
-<p><span>2月8日、DotJP氏が3月17日(正式には16日)にマイクラサーバーを停止すると発表。</span><br><blockquote>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5c98a526-cf24-4681-a043-981a9a8f3fb2.jpeg"></blockquote><br>
-<span>あと37日でエンドラ討伐しないといけないってマ？ </span><em><span>by ゆうま</span></em></p>
-</li>
-<li>
-<p><span>2月11日、</span><strong><span>piko達</span></strong><span>の部屋と</span><strong><span>appleの偽物達</span></strong><span>の部屋が発見される。</span></p>
-</li>
-</ul><blockquote>
-<p><span>pikoさんのとこ</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/54f26554-16f2-4337-b23b-3ab79b8bf1c0.jpeg"></p>
-</blockquote><blockquote>
-<p><span>偽物のとこ</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/b43bf0bc-2375-462b-89f2-38e51f16e927.jpeg"></p>
-</blockquote><p><span>この頃から、かきくい氏がブラウザチャットの「あ」部屋に染まってしまう。</span></p><ul>
-<li><span>2月12日、かきくい氏がブラウザチャット「あ」の人をこの部屋に誘ってしまう。</span><br>
-<span>マジで何してんの?　</span><em><span>by yuto131</span></em><br>
-<span>↑それな by </span><em><span>ゆうま</span></em></li>
-<li><span>同日、同好会連邦憲法(規定)が制定される。これにより、</span><strong><span>2月12日は同好会憲法記念日</span></strong><span>となった。</span><br>
-<a href="regulations.html"><strong><span>憲法(規定)</span></strong></a><span>
-</ul><blockquote>
-<p><span>さらに、</span><strong><span>47Q5氏が星のカービィ　スターアライズのファイルに王冠をつけてしまうという異業(異常なほどすごい偉業)を達成してしまう！！！！</span></strong><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/de465799-dbd0-43b2-aa89-a7fcb5db5e4a.jpeg" class="starry"><br>
-<span>魂が飛び出る辛さEXで王冠つけるためにどれだけ苦労したことか… </span><em><span>by Starry47Q5</span></em></p>
-</blockquote><ul>
-<li>
-<p><span>2月14日、Starry47Q5氏がMASSMARIOを改造して99周タイムアタックを作ってみんなに公開したそう。</span><br>
-<strong><a href="https://d.kuku.lu/acrv2ygsn" target="_blank" rel="noopener"><span>MASSMARIO改造版</span></a></strong><br>
-<span>普通に忘れてた⭐️あと改造して公開したのこれが初 </span><em><span>by ああああああああああ(3DSの昔のユーザー名、本当はStarry47Q5)</span></em></p>
-</li>
-<li>
-<p><span>2月15日、</span><strong><span>piko氏が手術のため、同好会chaatに来れない可能性があることを発表。失敗したら記憶が消えるとのこと。手術成功を願っています</span><span class="smartypants">…</span></strong></p>
-</li>
-</ul><table>
-<thead>
-<tr>
-<th><strong><span>piko氏に関するコメント等々</span></strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span>成功を全力で願っております。絶対戻ってきてください。そして、このWikiを見てください。</span><em><span>by takoyaki</span></em></td>
-</tr>
-<tr>
-<td><span>絶対戻ってこい(義務) </span><em><span>by yu</span></em></td>
-</tr>
-<tr>
-<td><span>piko氏の手術成功、作戦成功を願い、</span><strong><span>敬礼</span></strong><span>！！！</span><em><span>by G.B.</span></em></td>
-</tr>
-</tbody>
-</table><ul>
-<li><span>同日、yu氏、sm64氏、yuto131氏、takoyaki氏、haruyoshi氏の5チャンネルでコラボ動画を投稿。yu氏のチャンネル登録者数が20人を突破。</span>
-<div class="video-container">
-<iframe src="https://www.youtube.com/embed/MTFPvebDRUw" title="伝説のショート" frameborder="0" allowfullscreen></iframe>
-</div></li>
-<p>なお、このショートも1万回突破した模様。</p>
-<li><span>2月16日、手術の結果が出る。</span></li><br>
-<blockquote><span>結果は</span><span class="smartypants">…</span><br>
-<span>☆　大　成　功　☆</span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/91e99b34-f507-4d34-adf6-b1004dafc350.jpeg"><br>
-<span>ではなかったようで、どうやら手術前のよう。</span><br>
-<span>どうしてだよおおおお </span><em><span>by ゆうま</span></em></blockquote>
-<li><span>2月17日、それすらも嘘だったことが発覚。一応死んだらしい。</span></li><br>
-<blockquote><img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/c3819691-bcd1-4232-b9b9-1961a18577c2.jpeg"></span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/e7719d2c-3bb6-4222-bbdc-58e3d9883553.jpeg"></span><br>
-<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/55574407-3a16-4dae-b08b-b3d067760b0e.jpeg"><br>
-<span>だが、</span><strong><span>ドッキリもしくは嘘の可能性が非常に高い。</span></strong><br>
-<span>ドッキリであってくれよ </span><em><span>by ゆうま</span></em></blockquote>
-<li><span>2月18日、Starry47Q5氏がchaat部屋には来ないと発表。一応Discordは来るらしい。おれは本家MvLOでオリジナルカラーが追加できるようになったら復帰すると約束する！ </span><em><span>by Starry47Q5</span></em></li>
-<li><span>2月21日、当wikiが20000文字を突破した。</span></li>
-<li><span>2月22日、</span><strong><span>Starry47Q5氏がamiiboなしで魂が飛び出る辛さEXをクリアする！！！！！！</span></strong></li><br>
-<blockquote><img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/704c4575-0bf3-4d9d-8a36-b37449e8d2aa.jpeg" class="starry"><br>
-<span>Wiiデラやってるけどやっぱり魂が飛び出る辛さEXにamiibo使ってたらよくないなと思ってもう一度挑戦した。これクリアするためにどれだけ時間がかかったことか… </span><em><span>by Starry47Q5</span></em></blockquote>
-<li><strong><span>2月27日、yu氏により「Mario vs Luigi Online同好会公式サイト」が開設。</span></strong></li>
-<li><span>2月28日、Starry47Q5氏が星のカービィスターアライズのアルティメットチョイスを全キャラでクリアする。</span></li><br>
-<blockquote><img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/a3e1d404-5bc9-42c2-9a92-36ad215d9ffb.jpeg"><br>
-<span>これyuに消されたしその上おれが見つけた時いなかった </span><em><span>by Starry47Q5</span></em></blockquote>
-<li><span>同日、**第一回代表(管理者)選挙**の開票が行われた。<br><blockquote>結果は以下の通り。<img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/4a0d5c2d-33ae-4a02-b148-d03fc432a8b5.png"></blockquote></ul>
-<h3 id="202603" data-id="【3月】" class="fade-in"><a class="anchor hidden-xs" href="#【3月】" title="【3月】"><span class="octicon octicon-link ph ph-link-simple-horizontal"></span></a><span>【3月】</span></h3>
-<li><span>3月7日、Starry47Q5氏が星のカービィWiiデラックスを100%クリアする！</span></li><br>
-<blockquote><img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/e1950b79-78d0-42fc-b39d-4cbcd9490008.jpeg"><br>
-<span>もう消されないでほしい…</span><em><span>by by Starry47Q5</span></em><br><span>もう君は完クリのプロだよ()</span><em><span>by ゆうま</span></em></blockquote>
-<li><span>同日、かきくいがゆうまを溶岩で56し全ロスさせた。</span></li><br>
-<span>啜るー！56すぞー！</span><em><span>by ゆうま</span></em>
-<li><span>3月8日、Starry47Q5氏が「星のカービィ ディスカバリー Nintendo Switch 2 Edition + スターリーワールド」を完全クリアする！！！！</span></li><br>
-<blockquote><img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/942c840c-6441-4275-bf62-cc600d751ce8.jpeg"><br>
-<span>さて、そろそろマリメに復帰するか</span><em><span>by Starry47Q5</span></em></blockquote>
-<li><span>同日、pikoの手術のくだりが最初から嘘だったことが発覚。</span></li><br>
-<blockquote><img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5d1becad-a810-4116-acba-9820e6d3099b.jpeg"><br>
-<span>生きてて嬉しいから許す けどかきくいに一生恨まれるだろうな</span><em><span>by ゆうま</span></em></blockquote>	
-<li><span>3月10日、</span><strong><span>ゆうまがFatalEarthをクリアしたァァァ！！！</span></strong></li><br>
-<blockquote><img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/8400a3b4-7790-467b-ada9-d301ff3fde85.jpeg"><br>
-<span>シャアアアアアアアアアアアアアア</span><em><span>by ゆうま</span></em><br><span>ていうか「時間ドブに捨ててよかったね！」は草</span><em><span>by ゆうま</span></em></blockquote>	
-<li><span>3月14日、47Q5氏が戻ってきてタイムアタック99周のボリュームアップを公開する。</span><br>
-<a href="https://d.kuku.lu/avyjg6wm6" target="_blank">公開されたタイムアタック</a></li><br>
-<span>データ保存がうまくいかない、詰むバグを修正。←また起きたよ…</span><em><span>by Starry47Q5</span></em><span>でもまだまだです あと壁の存在を忘れてたので修正 最初からコイン4630という現象を修正</span><em><span>by Starry47Q5</span></em><span>頑張ってくれ</span><em><span>by yuto131</span></em>
-<li><span>同日、</span><strong><span>ゆうまがNewBreakFingerをクリアしたァァァ！！！</span></strong></li><br><span>おめでとう！！！</span><em><span>by yuto131</span></em><span>コメントそこにつけるのォォォ！！！？？？</span><em><span>by ゆうま</span></em>
-<blockquote><img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/6169876a-6bad-4f9c-89ec-2047a8185179.jpeg">
-<span>シャアアアアアアアアアアアアアアアアアアアア</span><em><span>by ゆうま</span></em><br><span>これで、あとはAltarisだけだ...最難関だけど頑張るか</span><em><span>by ゆうま</span></em></blockquote>
-<li><span></span></li><br>
-<blockquote><img src=""><br>
-<span></span><em><span>by </span></em></blockquote>		
-<li><span></span></li><br>
-<blockquote><img src=""><br>
-<span></span><em><span>by </span></em></blockquote>		
-<li><span></span></li><br>
-<blockquote><img src=""><br>
-<span></span><em><span>by </span></em></blockquote>	
-<li><span></span></li><br>
-<blockquote><img src=""><br>
-<span></span><em><span>by </span></em></blockquote>	
 
+<header class="hero">
+  <div class="hero-text">
+    <h1>沿革</h1>
+    <p>Mario vs Luigi Online 同好会公式サイト</p>
+  </div>
+  <a href="#content" class="scroll-down" aria-label="下へスクロール">
+    <span>Scroll</span>
+    <span class="scroll-arrow" aria-hidden="true">▽</span>
+  </a>
+</header>
 
+<main class="container" id="content">
 
-		
-</div>
-<div class="warning">
-⚠ 注意：4月分は更新中です。しばらくお待ち下さい。
-</div>
-	<button id="backToTop">↑</button>
-<footer class="footer">
-<div class="footer-container">
-<div class="footer-column">
-<h3>Mario vs Luigi Online 同好会公式サイト</h3>
-<p>「Mario vs Luigi Online」を楽しむコミュニティ</p>
-<a href="https://ipodtouch0218.itch.io/nsmb-mariovsluigi" target="_blank"><img src="https://cdn2.steamgriddb.com/logo_thumb/7882fa96d3b276cffe67fb3dd5c9deb7.png"></a>
-</div>
-<div class="footer-column">
-<h3>ページ</h3>
+<h2 id="y2025" class="fade-in timeline-title"><span>【2025年】</span></h2>
+
+<h3 id="m202507" class="fade-in timeline-title"><span>【7月】</span></h3>
 <ul>
-<li><a href="index.html">ホーム</a></li>
-<li><a href="member.html">メンバー</a></li>
-<li><a href="history.html">沿革</a></li>
-<li><a href="regulations.html">憲法(規定)</a></li>
-<li><a href="tournament.html">大会開催の沿革と予定</a></li>
-</ul></div>
-<div class="discord-box">
-<h3>Discordサーバー参加</h3>
-<p>同好会公式Discordはこちら</p>
-<a href="https://discord.gg/mCdQGTxTQy" class="discord-button">
-Discordサーバーに参加
-</a></div>
-<div class="footer-bottom">
-<p>© 2025 Mario vs Luigi Online 同好会</p>
-</div>
+  <li><strong>7月中旬　ブラウザチャットにて｢<em>MvL</em>｣ルームが公開。現在のメンバーがほぼ集まる。</strong></li>
+</ul>
+
+<h3 id="m202508" class="fade-in timeline-title"><span>【8月】</span></h3>
+<ul>
+  <li><strong>8月29日　メンバーのsm64になりすました荒らし(通称:猿ニキ)がブラウザチャットを襲撃する。</strong></li>
+</ul>
+<blockquote>
+  <p>荒らしの発言<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/fafdde01-e278-4808-b4a3-1c8742ff4239.png" alt="荒らしの発言のスクリーンショット" loading="lazy" decoding="async"></p>
+</blockquote>
+<p>また、この頃から荒らしがエスカレートする。</p>
+
+<h3 id="m202509" class="fade-in timeline-title"><span>【9月】</span></h3>
+<ul>
+  <li><strong>9月7日、sm64氏の情報によりゆうま氏が初の荒らし予報を発表。</strong></li>
+</ul>
+<blockquote>
+  <p>ほぼ当たっていた予報<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/477a49a1-231d-4c17-a991-7fc9cec0b23c.png" alt="荒らし予報のスクリーンショット" loading="lazy" decoding="async"></p>
+</blockquote>
+<ul>
+  <li>9月8日、梨氏(失踪)が<strong>荒らしを撃退</strong>したことによりMVPになる。</li>
+</ul>
+<blockquote>
+  <p>撃退された荒らしの様子(画質悪いが許してくれ)<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/30f388f8-f513-44b6-9a1c-e9ee1cfa6ae0.jpeg" alt="撃退された荒らしの様子" loading="lazy" decoding="async"></p>
+</blockquote>
+<ul>
+  <li>9月10日、<strong>初の荒らし警報</strong>が発表される。</li>
+  <li>9月13日、<strong>初の荒らし緊急特別警報</strong>が発表される。</li>
+  <li>9月14日、<strong>初の荒らし特別警報</strong>が発表される。</li>
+  <li>9月25日、yu氏がyoutubeにてMvLショート動画を初投稿。</li>
+  <li>9月28日、yu氏が参戦コラ画像を作る。その後、グループ内に広まり、現在(2025年11月25日地点)は140近い画像数となった。</li>
+  <li>9月29日、yu氏が25日に投稿したショートが1万再生を超える。
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/t61l5zH8Ho4" title="伝説のショート(2025年9月)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+  </li>
+</ul>
+
+<h3 id="m202510" class="fade-in timeline-title"><span>【10月】</span></h3>
+<ul>
+  <li><strong>10月4日、荒らし対策のためPlayer47Q5氏により現在のchaat部屋が開かれ、ブラウザチャットから順次移行した。</strong><br>
+    本当の目的はまったく違うが。本当の目的とは？<em>by yuto131</em></li>
+  <li><strong>10月6日、sm64氏がDiscordサーバー「MvLO仲よい組」を建てる。</strong></li>
+  <li>10月13日、yuto氏がグループ内でマイクラマルチプレイを建てる。(ただし、学校のタブレットのため26年3月にはデータが消滅する。(何しとんねん。))</li>
+  <li>10月18日、sm64氏がyuto氏の後継としてマイクラマルチプレイを建てる。</li>
+  <li><strong>10月25日、47Q5氏がDiscordサーバー「MvLサーバー」を建てる。</strong><br>
+    というかDiscordだけでいいやろ。</li>
+  <li>10月27日、MvLO本家にてWiiUの偽が初出現。（即BAN）</li>
+</ul>
+
+<h3 id="m202511" class="fade-in timeline-title"><span>【11月】</span></h3>
+<ul>
+  <li>11月3日、荒らし団のリーダーがchaatにて謝罪。</li>
+  <li>11月6日、takoyaki氏のyoutubeチャンネル登録者数が30人を突破。</li>
+  <li>11月11日、takoyaki氏によりMvLOMod「takoyakiMod」が公開される。<strong>しかし、まだbeta版である。</strong></li>
+  <li>11月18日、<strong>メンバー全員が移行完了</strong>した。しかし、Player47Q5氏はブラウザチャット民がいなくなったことになげき悲しんでいる。<br>
+    (俺はブラウザチャットとchaat並行使用してもいいと思う by budo)<br>
+    (上の意見に同意の意 <em>by yu</em>)<br>
+    (上に同じく<em>by yuto131</em>)<br>
+    (結局そうなったやん <em>by yu</em>)</li>
+  <li>11月22日、47Q5氏の発言により<strong>Chaat閉鎖危機</strong>が勃発。一時パスワード閉鎖が行われたが、yu氏が突破。その後、ゆうま氏、yuto氏、ゆきと氏、yu氏、sm64氏が反発し、ルーム閉鎖されずに終結した。<br>
+    <em>(実はゆきとは何も知らない上そもそも居なかった。)</em></li>
+</ul>
+<blockquote>
+  <p>事の発端の発言<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1edc4550-1e58-4e95-88c0-87e3c2c46951.jpeg" alt="Chaat閉鎖危機の発端となった発言" loading="lazy" decoding="async"><br>
+  元はと言えばアイコンつけないchaatが悪いんだから…</p>
+</blockquote>
+<ul>
+  <li>11月24日、当Wikiをyu氏が創設。</li>
+  <li>11月30日、chaatの人数が初めて20人を超える(サブあり)。</li>
+</ul>
+<blockquote>
+  <p>突破の瞬間<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/d0f267ed-83b2-4120-8f58-4703f6cc8fa7.png" alt="chaatの人数が20人を超えた瞬間(1枚目)" loading="lazy" decoding="async"><br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/f2dea3d2-4663-4591-ae82-a21103ad3d61.png" alt="chaatの人数が20人を超えた瞬間(2枚目)" loading="lazy" decoding="async"></p>
+</blockquote>
+
+<h3 id="m202512" class="fade-in timeline-title"><span>【12月】</span></h3>
+<ul>
+  <li>12月初頭、この頃からMvLchaatの<strong>過疎化</strong>(前に比べて1日を通し人が少ないこと)が進む。</li>
+  <li>12月2日、同好会内の初の大会が47Q5氏によって開催される。参加者は47Q5氏、yu氏、ゆうま氏、yogult氏、yuto氏、takoyaki氏、sm64氏の7名。(<a href="tournament.html">詳しくは大会の沿革を参照</a>)</li>
+  <li>12月14日、DotJP氏がメンバーに加わる。</li>
+  <li>12月17日、DotJP氏により<strong>マイクラサーバー</strong>が建てられた。</li>
+  <li>12月20日、47Q5氏の<strong>ブラウザチャット位置づけ案</strong>により<strong>第一回総投票</strong>が実施された。(~21日)</li>
+</ul>
+<blockquote>
+  <p>投票受付中の画像<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/99962de6-2c3a-4a01-9e61-84c721600dcf.png" alt="第一回総投票の受付中の画面" loading="lazy" decoding="async"></p>
+</blockquote>
+<ul>
+  <li>12月21日、<strong>第一回総投票</strong>の開票結果が発表。<strong>ブラウザチャットとchaatを両立させる案</strong>に決した。この結果を受けて、47Q5氏は<strong>2週間に1度のみchaatで話すこと</strong>を発表した。ブラウザチャットは何回でもくる。　ブラウザチャットに行っても誰もいないしくる意味ないのかな… <em>by yuto131</em></li>
+</ul>
+<blockquote>
+  <p>開票結果<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/de5b3537-e9fa-4ea0-b84b-5a256b3efe6c.png" alt="第一回総投票の開票結果" loading="lazy" decoding="async"></p>
+</blockquote>
+<blockquote>
+  <p>声明文<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/e6447a6b-5269-4209-aa04-bedde0fe0196.png" alt="47Q5氏の声明文" loading="lazy" decoding="async"><br>
+  本当に裏切られたかも <em>by Player47Q5</em><br>
+  これは裏切りではない気が… <em>by yuto131</em><br>
+  てかなんならおめぇの方が裏切ってね <em>by ゆきと</em></p>
+</blockquote>
+<ul>
+  <li>12月25日、takoyaki氏のyoutubeチャンネル登録者数が40人を突破。</li>
+  <li><strong>12月27日、sm64になりすました荒らし「a」「sm64サブ」がブラウザチャットに出現。英語で暴言を吐いており、sm64氏のサブ垢のIDを使っていた。</strong></li>
+</ul>
+<blockquote>
+  <p>荒らしの様子(下)<br>
+  <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/deafb98a-f31d-4508-8965-d2d6de5d99e4.png" alt="荒らしが英語で暴言を吐いている様子" loading="lazy" decoding="async"><br>
+  【日本語訳】<br>
+  yu:何言ってるの?<br>
+  a:くたばれ。</p>
+</blockquote>
+<ul>
+  <li><strong>12月28日、sm64になりすました荒らし「sm64」がブラウザチャットに再び出現。危害は今のところなく、ID不明。</strong></li>
+  <li>12月31日、<strong>Dojo鯖の方々がchaatに訪れる。</strong> yu氏がDojo鯖にて顔を誤爆してしまう事件が発生。そうして年を越した。</li>
+</ul>
+
+<h2 id="y2026" class="fade-in timeline-title"><span>【2026年】</span></h2>
+
+<h3 id="m202601" class="fade-in timeline-title"><span>【1月】</span></h3>
+<ul>
+  <li>1月1日、午前1:56頃 Dojo大移動(グレート・マイグレーション)が発生した。この影響でchaatにDojo勢が押し寄せ、深夜帯にも関わらず一時12人を超えた。最初荒らしかと思った… <em>by yuto131</em>
+    <strong>MvLO同好会特設サイト「MvLO同好会戦記」</strong> がDotJP氏により公開された。yu氏が新参勢では初の声出しをした。<br>
+    <strong><a href="https://cheery-klepon-252037.netlify.app/" target="_blank" rel="noopener">MvLO同好会戦記 DotJPさん作</a></strong> ←これ続きできたら見たい <em>by yuto131</em> 一応俺出てるけど事実と異なるし名前だけで登場人物扱いすらされてなくて泣きたい。 <em>by ゆきと</em><br>
+    <strong><a href="https://guileless-brigadeiros-a91c4b.netlify.app/" target="_blank" rel="noopener">NSMB MvLO 知識検定 DotJPさん作</a></strong> ←一応おれ出てるけどブレフィンに関しては解析したのBGMだけだし出てんのこれだけだから泣きたい <em>by Starry47Q5</em><br>
+    <strong><a href="https://jocular-jelly-730bb8.netlify.app/" target="_blank" rel="noopener">takoyakiさん専用クイズ DotJPさん作</a></strong><br>
+    <strong><a href="https://kentei.cc/k/1847791/?owner=1" target="_blank" rel="noopener">47Q5検定 Starry47Q5さん作</a></strong><br>
+    <strong><a href="https://kentei.cc/k/1847785/?owner=1" target="_blank" rel="noopener">マリドン発売日検定 Starry47Q5さん作</a></strong> ←なんか勝手にレゴの画像つけられてるんだが <em>by 作者</em>
+    <blockquote>
+      <p>Dojo大移動(5分間の亡命)<br>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/826338d1-5204-4a73-9263-1451d6249be3.jpeg" alt="Dojo大移動の様子" loading="lazy" decoding="async"></p>
+    </blockquote>
+  </li>
+  <li>1月5日、<strong>かきくい氏がtakoyakiによって(自慢)メンバーとして加わった。47Q5氏が「ポチと！ヨッシーウールワールド」を完全クリアする。</strong><br>
+    <a href="https://d.kuku.lu/k85hexfdv" target="_blank" rel="noopener">完全クリアの画像(7枚あるのでファイルなう)</a><br>
+    ブラウザチャット調査隊(色々な部屋に調査しに行く調査隊)が発足する。<br>
+    当wikiの文字数が10000文字を突破。<br>
+    HackHDにWikiがDL用として追加される。</li>
+  <li>1月6日、47Q5氏がスーパーマリオメーカー2でいいね900を達成する。sm64氏のチャンネル登録者が10人を突破。
+    <blockquote>
+      <p>いいね900の画像<br>
+      <img class="starry" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/f527e8bf-7393-4b22-bd17-8097abd4b017.jpeg" alt="スーパーマリオメーカー2でいいね900を達成した画面" loading="lazy" decoding="async"></p>
+    </blockquote>
+  </li>
+  <li>1月7日、chaat部屋の名前が「<strong>NSMB - Mario vs Luigi Online &amp; Minecraft同好会 + 臨時地震情報伝達局</strong>」となった。</li>
+  <li>1月17日、47Q5特設サイト(笑)が公開された。<br>
+    <a href="https://mimemo.io/m/agmD4p1q9rGRjYz" target="_blank" rel="noopener">47Q5戦記</a><br>
+    <strong>47Q5氏が星のカービィディスカバリーNintendo Switch 2 Edition + スターリーワールドの○○○○○○○○○○○○○○○○(ネタバレ防止のため伏字)をクリアしてしまう。</strong>
+    <blockquote>
+      <p>クリアの証拠(タイムだけなのはネタバレ防止のため)<br>
+      <img class="starry" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/bdb95669-920f-4974-ab6d-1cb62eed41e5.jpeg" alt="クリアタイムのみを写した画像" loading="lazy" decoding="async"></p>
+    </blockquote>
+    <p>これでみんなに認めてもらえる… <em>by Starry47Q5</em><br>
+    おれの存在（感）がどんどん薄れていく… <em>by G.B.</em> ←偉業を成し遂げたら？ <em>by Starry47Q5</em><br>
+    最初から認めてるよ　<em>by yuto131</em></p>
+  </li>
+  <li>1月19日、当wikiがyu氏によって大きく更新される。当wikiが15000文字を突破。</li>
+  <li>1月24日、<strong>47Q5氏が星のカービィ　スターアライズのThe アルティメットチョイスの「極辛ピンチ味」をクリアしてしまう。</strong>
+    <blockquote>
+      <p>クリアの画像<br>
+      <img class="starry" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/06d2122a-a83c-4c96-ab91-29b7f4735424.jpeg" alt="極辛ピンチ味のクリア画面" loading="lazy" decoding="async"><br>
+      その次のS辛は超きついけど100%クリアには必要だよ <em>by Starry47Q5</em></p>
+    </blockquote>
+  </li>
+  <li>1月27日、<strong>47Q5氏が星のカービィスターアライズを100%クリアする。</strong>
+    <blockquote>
+      <p>100%クリアの画像<br>
+      <img class="starry" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/0386b562-1207-40e4-8337-cd25a2eb2baa.jpeg" alt="スターアライズ100%クリアの画面" loading="lazy" decoding="async"><br>
+      貴重な3日間をS辛に費やした <em>by Starry47Q5</em></p>
+    </blockquote>
+  </li>
+</ul>
+
+<h3 id="m202602" class="fade-in timeline-title"><span>【2月】</span></h3>
+<ul>
+  <li>2月8日、DotJP氏が3月17日(正式には16日)にマイクラサーバーを停止すると発表。
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5c98a526-cf24-4681-a043-981a9a8f3fb2.jpeg" alt="マイクラサーバー停止の発表" loading="lazy" decoding="async">
+    </blockquote>
+    <p>あと37日でエンドラ討伐しないといけないってマ？ <em>by ゆうま</em></p>
+  </li>
+  <li>2月11日、<strong>piko達</strong>の部屋と<strong>appleの偽物達</strong>の部屋が発見される。
+    <blockquote>
+      <p>pikoさんのとこ<br>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/54f26554-16f2-4337-b23b-3ab79b8bf1c0.jpeg" alt="piko氏たちの部屋" loading="lazy" decoding="async"></p>
+    </blockquote>
+    <blockquote>
+      <p>偽物のとこ<br>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/b43bf0bc-2375-462b-89f2-38e51f16e927.jpeg" alt="appleの偽物たちの部屋" loading="lazy" decoding="async"></p>
+    </blockquote>
+    <p>この頃から、かきくい氏がブラウザチャットの「あ」部屋に染まってしまう。</p>
+  </li>
+  <li>2月12日、かきくい氏がブラウザチャット「あ」の人をこの部屋に誘ってしまう。<br>
+    マジで何してんの?　<em>by yuto131</em><br>
+    ↑それな <em>by ゆうま</em></li>
+  <li>同日、同好会連邦憲法(規定)が制定される。これにより、<strong>2月12日は同好会憲法記念日</strong>となった。<br>
+    <a href="regulations.html"><strong>憲法(規定)</strong></a>
+    <blockquote>
+      <p>さらに、<strong>47Q5氏が星のカービィ　スターアライズのファイルに王冠をつけてしまうという異業(異常なほどすごい偉業)を達成してしまう！！！！</strong><br>
+      <img class="starry" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/de465799-dbd0-43b2-aa89-a7fcb5db5e4a.jpeg" alt="スターアライズのファイルに王冠がついた画面" loading="lazy" decoding="async"><br>
+      魂が飛び出る辛さEXで王冠つけるためにどれだけ苦労したことか… <em>by Starry47Q5</em></p>
+    </blockquote>
+  </li>
+  <li>2月14日、Starry47Q5氏がMASSMARIOを改造して99周タイムアタックを作ってみんなに公開したそう。<br>
+    <strong><a href="https://d.kuku.lu/acrv2ygsn" target="_blank" rel="noopener">MASSMARIO改造版</a></strong><br>
+    普通に忘れてた⭐️あと改造して公開したのこれが初 <em>by ああああああああああ(3DSの昔のユーザー名、本当はStarry47Q5)</em></li>
+  <li>2月15日、<strong>piko氏が手術のため、同好会chaatに来れない可能性があることを発表。失敗したら記憶が消えるとのこと。手術成功を願っています…</strong>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>piko氏に関するコメント等々</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>成功を全力で願っております。絶対戻ってきてください。そして、このWikiを見てください。<em>by takoyaki</em></td></tr>
+          <tr><td>絶対戻ってこい(義務) <em>by yu</em></td></tr>
+          <tr><td>piko氏の手術成功、作戦成功を願い、<strong>敬礼</strong>！！！<em>by G.B.</em></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </li>
+  <li>同日、yu氏、sm64氏、yuto131氏、takoyaki氏、haruyoshi氏の5チャンネルでコラボ動画を投稿。yu氏のチャンネル登録者数が20人を突破。
+    <div class="video-container">
+      <iframe src="https://www.youtube.com/embed/MTFPvebDRUw" title="伝説のショート(5チャンネルのコラボ動画)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+    </div>
+    <p>なお、このショートも1万回突破した模様。</p>
+  </li>
+  <li>2月16日、手術の結果が出る。
+    <blockquote>
+      結果は…<br>
+      ☆　大　成　功　☆<br>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/91e99b34-f507-4d34-adf6-b1004dafc350.jpeg" alt="手術の結果を伝える画像" loading="lazy" decoding="async"><br>
+      ではなかったようで、どうやら手術前のよう。<br>
+      どうしてだよおおおお <em>by ゆうま</em>
+    </blockquote>
+  </li>
+  <li>2月17日、それすらも嘘だったことが発覚。一応死んだらしい。
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/c3819691-bcd1-4232-b9b9-1961a18577c2.jpeg" alt="piko氏に関する発言(1枚目)" loading="lazy" decoding="async"><br>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/e7719d2c-3bb6-4222-bbdc-58e3d9883553.jpeg" alt="piko氏に関する発言(2枚目)" loading="lazy" decoding="async"><br>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/55574407-3a16-4dae-b08b-b3d067760b0e.jpeg" alt="piko氏に関する発言(3枚目)" loading="lazy" decoding="async"><br>
+      だが、<strong>ドッキリもしくは嘘の可能性が非常に高い。</strong><br>
+      ドッキリであってくれよ <em>by ゆうま</em>
+    </blockquote>
+  </li>
+  <li>2月18日、Starry47Q5氏がchaat部屋には来ないと発表。一応Discordは来るらしい。おれは本家MvLOでオリジナルカラーが追加できるようになったら復帰すると約束する！ <em>by Starry47Q5</em></li>
+  <li>2月21日、当wikiが20000文字を突破した。</li>
+  <li>2月22日、<strong>Starry47Q5氏がamiiboなしで魂が飛び出る辛さEXをクリアする！！！！！！</strong>
+    <blockquote>
+      <img class="starry" src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/704c4575-0bf3-4d9d-8a36-b37449e8d2aa.jpeg" alt="amiiboなしで魂が飛び出る辛さEXをクリアした画面" loading="lazy" decoding="async"><br>
+      Wiiデラやってるけどやっぱり魂が飛び出る辛さEXにamiibo使ってたらよくないなと思ってもう一度挑戦した。これクリアするためにどれだけ時間がかかったことか… <em>by Starry47Q5</em>
+    </blockquote>
+  </li>
+  <li><strong>2月27日、yu氏により「Mario vs Luigi Online同好会公式サイト」が開設。</strong></li>
+  <li>2月28日、Starry47Q5氏が星のカービィスターアライズのアルティメットチョイスを全キャラでクリアする。
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/a3e1d404-5bc9-42c2-9a92-36ad215d9ffb.jpeg" alt="アルティメットチョイスを全キャラでクリアした画面" loading="lazy" decoding="async"><br>
+      これyuに消されたしその上おれが見つけた時いなかった <em>by Starry47Q5</em>
+    </blockquote>
+  </li>
+  <li>同日、<strong>第一回代表(管理者)選挙</strong>の開票が行われた。
+    <blockquote>
+      結果は以下の通り。<br>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/4a0d5c2d-33ae-4a02-b148-d03fc432a8b5.png" alt="第一回代表(管理者)選挙の開票結果" loading="lazy" decoding="async">
+    </blockquote>
+  </li>
+</ul>
+
+<h3 id="m202603" class="fade-in timeline-title"><span>【3月】</span></h3>
+<ul>
+  <li>3月7日、Starry47Q5氏が星のカービィWiiデラックスを100%クリアする！
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/e1950b79-78d0-42fc-b39d-4cbcd9490008.jpeg" alt="Wiiデラックス100%クリアの画面" loading="lazy" decoding="async"><br>
+      もう消されないでほしい…<em>by Starry47Q5</em><br>
+      もう君は完クリのプロだよ()<em>by ゆうま</em>
+    </blockquote>
+  </li>
+  <li>同日、かきくいがゆうまを溶岩で56し全ロスさせた。<br>
+    啜るー！56すぞー！<em>by ゆうま</em></li>
+  <li>3月8日、Starry47Q5氏が「星のカービィ ディスカバリー Nintendo Switch 2 Edition + スターリーワールド」を完全クリアする！！！！
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/942c840c-6441-4275-bf62-cc600d751ce8.jpeg" alt="ディスカバリー完全クリアの画面" loading="lazy" decoding="async"><br>
+      さて、そろそろマリメに復帰するか<em>by Starry47Q5</em>
+    </blockquote>
+  </li>
+  <li>同日、pikoの手術のくだりが最初から嘘だったことが発覚。
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/5d1becad-a810-4116-acba-9820e6d3099b.jpeg" alt="手術の話が嘘だったと明かす発言" loading="lazy" decoding="async"><br>
+      生きてて嬉しいから許す けどかきくいに一生恨まれるだろうな<em>by ゆうま</em>
+    </blockquote>
+  </li>
+  <li>3月10日、<strong>ゆうまがFatalEarthをクリアしたァァァ！！！</strong>
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/8400a3b4-7790-467b-ada9-d301ff3fde85.jpeg" alt="FatalEarthのクリア画面" loading="lazy" decoding="async"><br>
+      シャアアアアアアアアアアアアアア<em>by ゆうま</em><br>
+      ていうか「時間ドブに捨ててよかったね！」は草<em>by ゆうま</em>
+    </blockquote>
+  </li>
+  <li>3月14日、47Q5氏が戻ってきてタイムアタック99周のボリュームアップを公開する。<br>
+    <a href="https://d.kuku.lu/avyjg6wm6" target="_blank" rel="noopener">公開されたタイムアタック</a><br>
+    データ保存がうまくいかない、詰むバグを修正。←また起きたよ…<em>by Starry47Q5</em>でもまだまだです あと壁の存在を忘れてたので修正 最初からコイン4630という現象を修正<em>by Starry47Q5</em>頑張ってくれ<em>by yuto131</em></li>
+  <li>同日、<strong>ゆうまがNewBreakFingerをクリアしたァァァ！！！</strong><br>
+    おめでとう！！！<em>by yuto131</em>コメントそこにつけるのォォォ！！！？？？<em>by ゆうま</em>
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/6169876a-6bad-4f9c-89ec-2047a8185179.jpeg" alt="NewBreakFingerのクリア画面" loading="lazy" decoding="async"><br>
+      シャアアアアアアアアアアアアアアアアアアアア<em>by ゆうま</em><br>
+      これで、あとはAltarisだけだ...最難関だけど頑張るか<em>by ゆうま</em>
+    </blockquote>
+  </li>
+  <li>3月20日、ゆうまがMvL大会で誰も参加しなくて不戦勝で優勝する！！！()
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/face2d6b-a33d-433c-a993-86d42bcda161.jpeg" alt="MvL大会で不戦勝となった画面" loading="lazy" decoding="async"><br>
+      おめでとう！<del>1人だから最下位同然だが()</del> <em>by Starry47Q5</em>
+    </blockquote>
+  </li>
+  <li>3月25日、かきくいが「あ」部屋のやつらを大量に連れ込む。
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/3aa284ce-9309-4125-bf11-24f668602c4c.jpeg" alt="「あ」部屋の人たちが大量に入室した画面" loading="lazy" decoding="async"><br>
+      何を四天王...?何を四天王!? <em>by ゆうま</em> おれまで巻き添え喰らったんだからな…それでもtakoも悪いけど <em>by Starry47Q5</em>
+    </blockquote>
+  </li>
+</ul>
+
+<h3 id="m202604" class="fade-in timeline-title"><span>【4月】</span></h3>
+<ul>
+  <li>4月1日、yu氏により、WEB版Wiki(公式サイト)が公開される。<br>
+    <a href="https://yu-mvlo.github.io/index.html" target="_blank" rel="noopener">WEB版Wiki(公式サイト)</a><br>
+    <a href="https://www.youtube.com/watch?v=mJq9OMmMCTs" target="_blank" rel="noopener">一般公開告知動画</a></li>
+  <li>4月3日、47Q5氏がスーパーマリオブラザーズワンダーNintendo Switch 2 Edition + リンリンパークで7枚目のメダルを取ったァァァ！！！
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/fb8f1284-d67a-490b-a910-3465a77e0e0d.jpeg" alt="リンリンパークで7枚目のメダルを取った画面" loading="lazy" decoding="async"><br>
+      周回がだるい！ <em>by Starry47Q5</em>
+    </blockquote>
+  </li>
+  <li>4月11日23:02頃、ゆうま氏が初の声出しをする。(だからなんやねん。)<br>
+    あと、配信できるようになったァァァ！！！しゃああああああ！！！ <em>by ゆうま</em></li>
+  <li>4月15日、ブラウザチャット体験会(?)が実施されたが、反対派による反対運動が激化。1時間程度で打ち切られた。<strong>なお、Starry47Q5氏はこの件を受けて、MvLO界隈を完全に引退することを表明。なお、chaatにも来ないことを表明した。</strong><br>
+    今回はマジっぽい() <em>by yu</em></li>
+  <li>4月21日、<strong>第二代目管理者選挙の告示が行われた。</strong> 立候補者は過去最多の5名。ゆうま氏、takoyaki氏、ゆきと氏、sm64氏、yu氏が立候補した。<br>
+    <strong><a href="https://yu-mvlo.github.io/election202602.html" target="_blank" rel="noopener">選挙特設ページ(立候補者の公約)</a></strong></li>
+  <li>4月30日、<strong>第二代目管理者選挙の開票が行われた。</strong> 新管理者はyu氏、sm64氏となった。<br>
+    <strong><a href="https://yu-mvlo.github.io/election202602.html" target="_blank" rel="noopener">結果はここからでも確認できる。</a></strong>
+    <blockquote>
+      結果は以下の通り。<br>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/4fc4f64a-6984-4f71-a590-8d8c1bb5aeb2.png" alt="第二代目管理者選挙の開票結果" loading="lazy" decoding="async">
+    </blockquote>
+  </li>
+</ul>
+
+<h3 id="m202605" class="fade-in timeline-title"><span>【5月】</span></h3>
+<ul>
+  <li>5月1日、新管理者により、<strong>役職「モデレーター」(ゆきと氏、takoyaki氏が任命)の追加</strong>、意見交流室の立ち上げが行われた。</li>
+  <li>5月6日、管理者により、yuto131氏を新たにモデレーターに任命した。</li>
+  <li>同日、管理者とモデレーターが参加する運営委員会共同会議が行われた(初)。会議では、<strong>憲法(規定)の改正が協議</strong>され、会議中に<strong>改正案(モデレーター・罰則明記・その他改善)が提示・可決された。</strong></li>
+  <li>5月7日、<strong>改正憲法(規定)が公布された。</strong></li>
+  <li>5月10日、改正憲法(規定)により、astra氏に初の等級5の罰則が課せられた。さらに、緊急会議内で特例が認められ、<strong>chaat永久BAN</strong>となった。</li>
+</ul>
+
+<h3 id="m202606" class="fade-in timeline-title"><span>【6月】</span></h3>
+<ul>
+  <li>6月23日、yuto131がFatalEarthをクリア、残りはFatalAltarisのみに。
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/c864ed7b-9083-4b3a-9f16-70784f9dd400.png" alt="FatalEarthのクリア画面" loading="lazy" decoding="async">
+    </blockquote>
+  </li>
+  <li><strong>6月24日、管理者の方針決定により同好会公式Youtubeが開設された。</strong><br>
+    参加者は、yuto131・ゆうま・yu・takoyaki・ゆきと・sm64・カービィ大好き人間(旧47Q5)・yogult・budo・かきくいの10名。</li>
+  <li>6月30日、<strong>第三代目管理者選挙</strong>の開票日。当選はyu氏、ゆきと氏。</li>
+</ul>
+
+<h3 id="m202607" class="fade-in timeline-title"><span>【7月】</span></h3>
+<ul>
+  <li>7月3日、20時台にも関わらず1人。
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1e7b9ce2-c43c-41a2-92cb-b29df54e661b.jpg" alt="20時台なのにchaatに1人しかいない画面" loading="lazy" decoding="async">
+    </blockquote>
+  </li>
+</ul>
+
+<h3 id="m202608" class="fade-in timeline-title"><span>【8月】</span></h3>
+<ul>
+  <li>8月3日、takoyaki氏のyoutubeチャンネル登録者数が100人を突破。また、同日、2日に投稿したショートが1万再生を超える。</li>
+  <li>8月24日、突如としてゆうまのIDが910から2441、2441から1223に切り替わる。<br>
+    過去の部屋の履歴も消え、過去に作った部屋のオーナー権も消えた。<br>
+    ??????????????????????????????????????????????? <em>by ゆうま</em></li>
+</ul>
+
+<h3 id="m202609" class="fade-in timeline-title"><span>【9月】</span></h3>
+<ul>
+  <li>9月19日、yuto氏によってマイクラのyutoワールド1周年記念で大会が開催される。</li>
+</ul>
+
+<h3 id="m202610" class="fade-in timeline-title"><span>【10月】</span></h3>
+<ul>
+  <li>10月12日、詐欺広告でゆうまが遊んだ。
+    <blockquote>
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/d236ccc1-02b3-4892-bde5-bfbf17303f39.png" alt="ゆうまが詐欺広告で遊んでいる画面" loading="lazy" decoding="async">
+    </blockquote>
+  </li>
+  <li>10月25日、かきくい(Abyss)氏に対し、等級5が課せられ、chaat永久BANとなった。当wikiが25000字を突破。</li>
+</ul>
+
+<h3 id="m202611" class="fade-in timeline-title"><span>【11月】</span></h3>
+<ul>
+  <li>11月23日、ヨッシーマン2141氏が同好会に参加。</li>
+  <li>11月25日、めざき7キング氏、tai氏が同好会に参加。</li>
+  <!-- 追記用テンプレート(コピーして使用)
+  <li>○月○日、出来事の説明。
+    <blockquote>
+      <img src="画像URL" alt="画像の説明" loading="lazy" decoding="async"><br>
+      コメント <em>by 名前</em>
+    </blockquote>
+  </li>
+  -->
+</ul>
+
+</main>
+
+<button id="backToTop" type="button" aria-label="ページの先頭へ戻る">↑</button>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Mario vs Luigi Online 同好会公式サイト</h3>
+      <p>「Mario vs Luigi Online」を楽しむコミュニティ</p>
+      <a href="https://ipodtouch0218.itch.io/nsmb-mariovsluigi" target="_blank" rel="noopener noreferrer"><img src="https://cdn2.steamgriddb.com/logo_thumb/7882fa96d3b276cffe67fb3dd5c9deb7.png" alt="NSMB - Mario vs Luigi Online ロゴ" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="footer-column">
+      <h3>ページ</h3>
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="member.html">メンバー</a></li>
+        <li><a href="history.html">沿革</a></li>
+        <li><a href="regulations.html">憲法(規定)</a></li>
+        <li><a href="tournament.html">大会開催の沿革と予定</a></li>
+      </ul>
+    </div>
+    <div class="footer-column discord-box">
+      <h3>Discordサーバー参加</h3>
+      <p>同好会公式Discordはこちら</p>
+      <a href="https://discord.gg/mCdQGTxTQy" class="discord-button" target="_blank" rel="noopener noreferrer">Discordサーバーに参加</a>
+    </div>
+    <div class="footer-column youtube-box">
+      <h3>公式YouTubeはこちら</h3>
+      <p>動画の最新情報はこちら</p>
+      <a href="https://www.youtube.com/@MvLO_doukoukai_jp" class="youtube-button" target="_blank" rel="noopener noreferrer">▶ YouTubeチャンネルを見る</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Mario vs Luigi Online 同好会</p>
+  </div>
 </footer>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js" integrity="sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8=" crossorigin="anonymous"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/js/bootstrap.min.js" integrity="sha256-U5ZEeKfGNOja007MMD3YBI0A3OSZOQbeG6z2f2Y0hu8=" crossorigin="anonymous" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gist-embed/2.6.0/gist-embed.min.js" integrity="sha256-KyF2D6xPIJUW5sUDSs93vWyZm+1RzIpKCexxElmxl8g=" crossorigin="anonymous" defer></script>
-    <script>
-        var markdown = $(".markdown-body");
-        //smooth all hash trigger scrolling
-        function smoothHashScroll() {
-            var hashElements = $("a[href^='#']").toArray();
-            for (var i = 0; i < hashElements.length; i++) {
-                var element = hashElements[i];
-                var $element = $(element);
-                var hash = element.hash;
-                if (hash) {
-                    $element.on('click', function (e) {
-                        // store hash
-                        var hash = this.hash;
-                        if ($(hash).length <= 0) return;
-                        // prevent default anchor click behavior
-                        e.preventDefault();
-                        // animate
-                        $('body, html').stop(true, true).animate({
-                            scrollTop: $(hash).offset().top
-                        }, 100, "linear", function () {
-                            // when done, add hash to url
-                            // (default click behaviour)
-                            window.location.hash = hash;
-                        });
-                    });
-                }
-            }
+
+<script>
+(() => {
+  const nav = document.querySelector('nav');
+  const toTop = document.getElementById('backToTop');
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('nav-links');
+
+  // スクロール時の処理(1フレームに1回だけ実行)
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 50);
+    toTop.classList.toggle('show', y > 400);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  // ページ先頭へ戻る
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+
+  // スマホ用メニューの開閉
+  const setMenu = (open) => {
+    menu.classList.toggle('show', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  };
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('show')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  // フェードイン(画面に入ったら一度だけ表示)
+  const fadeEls = document.querySelectorAll('.fade-in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
         }
-
-        smoothHashScroll();
-        var toc = $('.ui-toc');
-        var tocAffix = $('.ui-affix-toc');
-        var tocDropdown = $('.ui-toc-dropdown');
-        //toc
-        tocDropdown.click(function (e) {
-            e.stopPropagation();
-        });
-
-        var enoughForAffixToc = true;
-
-        function generateScrollspy() {
-            $(document.body).scrollspy({
-                target: ''
-            });
-            $(document.body).scrollspy('refresh');
-            if (enoughForAffixToc) {
-                toc.hide();
-                tocAffix.show();
-            } else {
-                tocAffix.hide();
-                toc.show();
-            }
-            $(document.body).scroll();
-        }
-
-        function windowResize() {
-			if (!markdown.length) return;
-            //toc right
-            var paddingRight = parseFloat(markdown.css('padding-right'));
-            var right = ($(window).width() - (markdown.offset().left + markdown.outerWidth() - paddingRight));
-            toc.css('right', right + 'px');
-            //affix toc left
-            var newbool;
-            var rightMargin = (markdown.parent().outerWidth() - markdown.outerWidth()) / 2;
-            //for ipad or wider device
-            if (rightMargin >= 133) {
-                newbool = true;
-                var affixLeftMargin = (tocAffix.outerWidth() - tocAffix.width()) / 2;
-                var left = markdown.offset().left + markdown.outerWidth() - affixLeftMargin;
-                tocAffix.css('left', left + 'px');
-            } else {
-                newbool = false;
-            }
-            if (newbool != enoughForAffixToc) {
-                enoughForAffixToc = newbool;
-                generateScrollspy();
-            }
-        }
-        $(window).resize(function () {
-            windowResize();
-        });
-        $(document).ready(function () {
-            windowResize();
-            generateScrollspy();
-        });
-
-        //remove hash
-        function removeHash() {
-            window.location.hash = '';
-        }
-
-        var backtotop = $('.back-to-top');
-        var gotobottom = $('.go-to-bottom');
-
-        backtotop.click(function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (scrollToTop)
-                scrollToTop();
-            removeHash();
-        });
-        gotobottom.click(function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            if (scrollToBottom)
-                scrollToBottom();
-            removeHash();
-        });
-
-        var toggle = $('.expand-toggle');
-        var tocExpand = false;
-
-        checkExpandToggle();
-        toggle.click(function (e) {
-            e.preventDefault();
-            e.stopPropagation();
-            tocExpand = !tocExpand;
-            checkExpandToggle();
-        })
-
-        function checkExpandToggle () {
-            var toc = $('.ui-toc-dropdown .toc');
-            var toggle = $('.expand-toggle');
-            if (!tocExpand) {
-                toc.removeClass('expand');
-                toggle.text('Expand all');
-            } else {
-                toc.addClass('expand');
-                toggle.text('Collapse all');
-            }
-        }
-
-        function scrollToTop() {
-            $('body, html').stop(true, true).animate({
-                scrollTop: 0
-            }, 100, "linear");
-        }
-
-        function scrollToBottom() {
-            $('body, html').stop(true, true).animate({
-                scrollTop: $(document.body)[0].scrollHeight
-            }, 100, "linear");
-        }
-		
-window.addEventListener("scroll", function() {
-  const nav = document.querySelector("nav");
-  if (window.scrollY > 50) {
-    nav.classList.add("scrolled");
+      });
+    }, { rootMargin: '0px 0px -100px 0px' });
+    fadeEls.forEach((el) => io.observe(el));
   } else {
-    nav.classList.remove("scrolled");
+    fadeEls.forEach((el) => el.classList.add('show'));
   }
-});
-
-		const sections = document.querySelectorAll("section");
-const navLinks = document.querySelectorAll(".nav-links a");
-
-window.addEventListener("scroll", () => {
-  let current = "";
-
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop - 100;
-    if (scrollY >= sectionTop) {
-      current = section.getAttribute("id");
-    }
-  });
-
-  navLinks.forEach(a => {
-    a.classList.remove("active");
-    if (a.getAttribute("href") === "#" + current) {
-      a.classList.add("active");
-    }
-  });
-});
-
-	document.addEventListener("DOMContentLoaded", () => {
-    const toggle = document.querySelector(".menu-toggle");
-    const navMenu = document.querySelector(".nav-links");
-
-    toggle.addEventListener("click", () => {
-      navMenu.classList.toggle("show");
-    });
-  });	
-
-		const fadeElements = document.querySelectorAll(".fade-in");
-
-window.addEventListener("scroll", () => {
-  fadeElements.forEach(el => {
-    const elementTop = el.getBoundingClientRect().top;
-    const windowHeight = window.innerHeight;
-
-    if (elementTop < windowHeight - 100) {
-      el.classList.add("show");
-    }
-  });
-});
-		
+})();
 </script>
-		
 </body>
-
 </html>
