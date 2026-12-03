@@ -18,8 +18,7 @@
 html { scroll-behavior: smooth; }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
-  line-height: 1.7;
+  font-family: sans-serif; /* indexと同じ指定(ナビの高さをそろえるため) */
   margin: 0;
   background: #f4f6fa;
 }
@@ -90,10 +89,8 @@ nav.scrolled { background: #1e3c72; }
 .menu-toggle {
   display: none;
   background: none;
-  border: 0;
-  padding: 0;
+  border: none;
   font-size: 24px;
-  line-height: 1;
   color: white;
   cursor: pointer;
 }
@@ -116,7 +113,7 @@ nav.scrolled { background: #1e3c72; }
 
 /* ---------- ヒーロー ---------- */
 /* ---------- ヒーロー(indexと同じ全画面) ---------- */
-:root { --main: #1e3c72; --nav-h: 64px; }
+:root { --main: #1e3c72; --nav-h: 56px; }
 
 .hero {
   position: relative;
@@ -230,6 +227,7 @@ h2.timeline-title {
   width: min(960px, calc(100% - 24px));
   margin: 24px auto;
   padding: 20px 28px;
+  line-height: 1.7; /* 行間は本文だけに適用(ナビの高さをindexと揃えるため) */
   background: rgba(255, 255, 255, 0.93); /* 背景画像の上でも文字が読めるように */
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
