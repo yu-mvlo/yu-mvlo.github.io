@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>遊び方 | Mario vs Luigi Online 同好会公式サイト</title>
+<meta name="description" content="NSMB - Mario vs Luigi Online の始め方。アクセスから日本語設定、ルーム参加までを紹介します。">
+<meta name="theme-color" content="#1e3c72">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:site_name" content="Mario vs Luigi Online 同好会公式サイト">
+<meta property="og:title" content="遊び方 | Mario vs Luigi Online 同好会公式サイト">
+<meta property="og:description" content="NSMB - Mario vs Luigi Online の始め方。アクセスから日本語設定、ルーム参加までを紹介します。">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: sans-serif; /* indexと同じ指定(ナビの高さをそろえるため) */
+  margin: 0;
+  background: #f4f6fa;
+}
+
+/* 背景画像(画面に固定・ぼかし付き) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  filter: blur(8px);
+  transform: scale(1.05); /* ぼかしで端が透けないよう少し拡大 */
+  background: url("https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/1854d251-1f33-4095-88b9-a6b19f7ed5d4.png") center / cover no-repeat;
+}
+
+img { max-width: 100%; height: auto; }
+
+h2, h3 { scroll-margin-top: 80px; }
+
+/* ---------- ナビゲーション ---------- */
+nav {
+  background: rgba(30, 60, 114, 0.7);
+  backdrop-filter: blur(10px);
+  padding: 15px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: background 0.3s ease;
+}
+nav.scrolled { background: #1e3c72; }
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  text-decoration: none;
+}
+
+.nav-links a {
+  position: relative;
+  color: white;
+  margin-left: 20px;
+  text-decoration: none;
+  font-weight: 500;
+}
+.nav-links a:hover { opacity: 0.7; }
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: white;
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after,
+.nav-links a[aria-current="page"]::after { width: 100%; }
+.nav-links a[aria-current="page"] { font-weight: bold; }
+
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: white;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    background: #1e3c72;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 200px;
+    padding: 20px;
+  }
+  .nav-links.show { display: flex; }
+  .nav-links a { margin: 10px 0; }
+  .menu-toggle { display: block; }
+}
+
+/* ---------- ヒーロー ---------- */
+/* ---------- ヒーロー(indexと同じ全画面) ---------- */
+:root { --main: #1e3c72; --nav-h: 56px; }
+
+.hero {
+  position: relative;
+  min-height: calc(100vh - var(--nav-h));
+  min-height: calc(100svh - var(--nav-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  color: #fff;
+  /* 暗いオーバーレイを重ねて文字を読みやすくする */
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/a7080b18-5183-4ef4-964d-173c30b2963a.png") center / cover no-repeat;
+}
+.hero h1 {
+  font-size: clamp(1.8rem, 5vw, 3.5rem);
+  margin: 0 0 0.5em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+.hero p { font-size: clamp(1rem, 2.5vw, 1.4rem); margin: 0; }
+
+/* 文字を順番にフェードイン */
+@keyframes hero-fade {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: none; }
+}
+.hero-text > * { opacity: 0; animation: hero-fade 1s ease forwards; }
+.hero-text h1 { animation-delay: 0.3s; }
+.hero-text p  { animation-delay: 0.9s; }
+
+/* 下へスクロールの矢印 */
+.scroll-down {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+  opacity: 0;
+  animation: scroll-in 1s ease 1.6s forwards;
+}
+.scroll-arrow { font-size: 22px; animation: arrow-bounce 1.6s ease-in-out 2.6s infinite; }
+@keyframes scroll-in { to { opacity: 1; } }
+@keyframes arrow-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(8px); }
+}
+
+/* リンク先がナビの下に隠れないように */
+#content { scroll-margin-top: var(--nav-h); }
+
+/* ---------- 年・月の見出し(indexのカード見出しと同じ帯 → 文字の順にフェードイン) ---------- */
+#y2025, [id^="m2025"] { --accent: #2b7cff; }
+#y2026, [id^="m2026"] { --accent: #c96a00; }
+
+.timeline-title {
+  position: relative;
+  margin: 1.6em 0 0.6em;
+  padding: 0.35em 0.8em;
+  font-size: 1.15rem;
+  color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+}
+h2.timeline-title {
+  margin-top: 0.4em;
+  padding: 0.5em 0.8em;
+  font-size: 1.6rem;
+}
+.timeline-title::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent, var(--main));
+}
+.timeline-title span { position: relative; display: inline-block; }
+
+.js .timeline-title::before { transform: scaleX(0); transform-origin: left; }
+.js .timeline-title span { opacity: 0; }
+.js .timeline-title.show::before { animation: title-wipe 0.6s ease 0.2s forwards; }
+.js .timeline-title.show span { animation: title-text 0.5s ease 0.6s forwards; }
+
+@keyframes title-wipe { to { transform: scaleX(1); } }
+@keyframes title-text {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-text > * { opacity: 1; animation: none; }
+  .scroll-down { opacity: 1; animation: none; }
+  .scroll-arrow { animation: none; }
+  .js .timeline-title::before { transform: none; }
+  .js .timeline-title span { opacity: 1; }
+  .js .timeline-title.show::before,
+  .js .timeline-title.show span { animation: none; }
+}
+
+/* ---------- 本文 ---------- */
+.container {
+  width: min(960px, calc(100% - 24px));
+  margin: 24px auto;
+  padding: 20px 28px;
+  line-height: 1.7; /* 行間は本文だけに適用(ナビの高さをindexと揃えるため) */
+  background: rgba(255, 255, 255, 0.93); /* 背景画像の上でも文字が読めるように */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+@media (max-width: 600px) {
+  .container { padding: 16px; }
+}
+
+blockquote {
+  background: #f8f9fc;
+  border-left: 6px solid #1e3c72;
+  padding: 18px 22px;
+  margin: 25px 0;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  line-height: 1.6;
+}
+blockquote p { margin: 0; }
+
+.starry { max-width: min(450px, 100%); height: auto; }
+
+.table-wrap { overflow-x: auto; margin: 20px 0; }
+table { border-collapse: collapse; width: 100%; background: white; }
+th, td { border: 1px solid #ccd3e0; padding: 10px 14px; text-align: left; }
+th { background: #eef1f8; }
+
+.video-container {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+  max-width: 600px;
+  margin: 20px auto;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.video-container iframe { width: 100%; height: 100%; border: 0; }
+
+.warning {
+  background: #fff8e1;
+  border: 2px solid #ff9800;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+/* ---------- 画像カルーセル ---------- */
+.image-carousel {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 48px;
+  align-items: center;
+  gap: 12px;
+  max-width: 760px;
+  margin: 24px auto;
+  padding: 16px;
+  background: #f8f9fc;
+  border: 1px solid #e1e6ef;
+  border-radius: 12px;
+}
+.carousel-stage {
+  min-width: 0;
+  text-align: center;
+}
+.carousel-slide { display: none; margin: 0; }
+.carousel-slide.is-active { display: block; }
+.carousel-slide img {
+  display: block;
+  width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+  margin: 0 auto;
+  border-radius: 8px;
+}
+.carousel-slide figcaption {
+  margin-top: 8px;
+  color: #4b5563;
+  font-size: 0.9rem;
+}
+.carousel-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 54px;
+  border: 0;
+  border-radius: 10px;
+  background: #1e3c72;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.carousel-button:hover { background: #2b579f; transform: scale(1.05); }
+.carousel-button:focus-visible { outline: 3px solid #ffbf47; outline-offset: 3px; }
+.carousel-count {
+  margin: 10px 0 0;
+  color: #5b6472;
+  font-size: 0.9rem;
+  text-align: center;
+}
+@media (max-width: 480px) {
+  .image-carousel { grid-template-columns: 38px minmax(0, 1fr) 38px; gap: 6px; padding: 10px; }
+  .carousel-button { width: 36px; height: 46px; font-size: 26px; }
+  .carousel-slide img { max-height: 380px; }
+}
+
+/* ---------- アニメーション ---------- */
+.js .fade-in {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.js .fade-in.show { opacity: 1; transform: none; }
+
+#backToTop {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #1e3c72;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  font-size: 20px;
+  cursor: pointer;
+  display: none;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+#backToTop.show { display: flex; align-items: center; justify-content: center; }
+
+/* ---------- フッター ---------- */
+.footer { background: #1f1f1f; color: #fff; padding: 40px 20px; }
+
+.footer-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 30px;
+  max-width: 1000px;
+  margin: auto;
+}
+.footer-column { width: 220px; margin-bottom: 20px; }
+.footer-column h3 { margin: 0 0 10px; }
+.footer-column ul { list-style: none; padding: 0; margin: 0; }
+.footer-column li + li { margin-top: 6px; }
+.footer-column a { color: #ccc; text-decoration: none; }
+.footer-column a:hover { color: #fff; }
+.footer-column img { max-height: 80px; width: auto; }
+
+.discord-box, .youtube-box { text-align: center; }
+
+.footer-column .discord-button,
+.footer-column .youtube-button {
+  display: block;
+  padding: 12px 14px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #fff;
+  border-radius: 8px;
+  transition: background 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.footer-column .discord-button { background: #5865f2; }
+.footer-column .youtube-button { background: #ff0000; }
+.footer-column .discord-button:hover { background: #4752c4; }
+.footer-column .youtube-button:hover { background: #cc0000; }
+.footer-column .discord-button:hover,
+.footer-column .youtube-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+.footer-bottom {
+  max-width: 1000px;
+  margin: 20px auto 0;
+  border-top: 1px solid #444;
+  padding-top: 10px;
+  text-align: center;
+  color: #aaa;
+}
+
+@media (max-width: 700px) {
+  .footer-container { flex-direction: column; text-align: center; }
+  .footer-column { width: 100%; }
+  .footer-column .discord-button,
+  .footer-column .youtube-button { width: 80%; margin: 0 auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .js .fade-in { opacity: 1; transform: none; }
+}
+</style>
+</head>
+
+<body>
+<nav aria-label="メインメニュー">
+  <div class="nav-container">
+    <a href="index.html" class="logo">Mario vs Luigi Online 同好会公式サイト</a>
+    <button class="menu-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-links">☰</button>
+    <div class="nav-links" id="nav-links">
+      <a href="history.html">沿革</a>
+      <a href="member.html">メンバー紹介</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-text">
+    <h1>遊び方</h1>
+    <p>Mario vs Luigi Online 同好会公式サイト</p>
+  </div>
+  <a href="#content" class="scroll-down" aria-label="下へスクロール">
+    <span>Scroll</span>
+    <span class="scroll-arrow" aria-hidden="true">▽</span>
+  </a>
+</header>
+
+<main class="container" id="content">
+<h2 id="step1" class="fade-in timeline-title"><span>① 公式ページにアクセス</span></h2>
+<p><a href="https://ipodtouch0218.itch.io/nsmb-mariovsluigi" target="_blank" rel="noopener noreferrer">公式ページ(外部ページに移動します)</a>にアクセスする。</p>
+<h2 id="step2" class="fade-in timeline-title"><span>② 日本語に変更</span></h2>
+<p>「Run game」をクリックし、デフォルトの言語が英語になっているため、日本語に変更する。</p>
+<h2 id="step3" class="fade-in timeline-title"><span>③ プレイヤー名を設定</span></h2>
+<p>「プレイ」をクリックし、任意でプレイヤー名を変更する。</p>
+
+<div class="image-carousel" role="region" aria-label="遊び方の説明画像">
+  <button class="carousel-button" type="button" id="carouselPrev" aria-label="前の画像へ">‹</button>
+  <div class="carousel-stage">
+    <figure class="carousel-slide is-active">
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/799f024d-670c-4b4b-a45d-a73f45f54322.png" alt="日本語への変更手順(1枚目)" loading="lazy" decoding="async">
+      <figcaption>日本語への変更手順（1枚目）</figcaption>
+    </figure>
+    <figure class="carousel-slide">
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/524beeca-7f64-48ea-97c8-50e909917940.png" alt="日本語への変更手順(2枚目)" loading="lazy" decoding="async">
+      <figcaption>日本語への変更手順（2枚目）</figcaption>
+    </figure>
+    <figure class="carousel-slide">
+      <img src="https://mimemo.s3-ap-northeast-1.amazonaws.com/attachment/caa54d09-f5a3-4f33-9a39-808271464195.png" alt="プレイヤー名を変更する画面" loading="lazy" decoding="async">
+      <figcaption>プレイヤー名を変更する画面</figcaption>
+    </figure>
+    <p class="carousel-count" id="carouselCount" aria-live="polite">1 / 3</p>
+  </div>
+  <button class="carousel-button" type="button" id="carouselNext" aria-label="次の画像へ">›</button>
+</div>
+<h2 id="step4" class="fade-in timeline-title"><span>④ サーバーとルームを選ぶ</span></h2>
+<p>サーバーを日本(安定しているためおすすめ)にする。または他のサーバーに移動でも可能。(ただし、人が多くいる東アメリカ、ヨーロッパサーバーはラグが多いので注意。)</p>
+<p>ルームがある場合はルームに入る。ない場合は自分で作る。</p>
+</main>
+
+<button id="backToTop" type="button" aria-label="ページの先頭へ戻る">↑</button>
+
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-column">
+      <h3>Mario vs Luigi Online 同好会公式サイト</h3>
+      <p>「Mario vs Luigi Online」を楽しむコミュニティ</p>
+      <a href="https://ipodtouch0218.itch.io/nsmb-mariovsluigi" target="_blank" rel="noopener noreferrer"><img src="https://cdn2.steamgriddb.com/logo_thumb/7882fa96d3b276cffe67fb3dd5c9deb7.png" alt="NSMB - Mario vs Luigi Online ロゴ" loading="lazy" decoding="async"></a>
+    </div>
+    <div class="footer-column">
+      <h3>ページ</h3>
+      <ul>
+        <li><a href="index.html">ホーム</a></li>
+        <li><a href="member.html">メンバー</a></li>
+        <li><a href="history.html">沿革</a></li>
+        <li><a href="regulations.html">憲法(規定)</a></li>
+        <li><a href="tournament.html">大会開催の沿革と予定</a></li>
+      </ul>
+    </div>
+    <div class="footer-column discord-box">
+      <h3>Discordサーバー参加</h3>
+      <p>同好会公式Discordはこちら</p>
+      <a href="https://discord.gg/mCdQGTxTQy" class="discord-button" target="_blank" rel="noopener noreferrer">Discordサーバーに参加</a>
+    </div>
+    <div class="footer-column youtube-box">
+      <h3>公式YouTubeはこちら</h3>
+      <p>動画の最新情報はこちら</p>
+      <a href="https://www.youtube.com/@MvLO_doukoukai_jp" class="youtube-button" target="_blank" rel="noopener noreferrer">▶ YouTubeチャンネルを見る</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Mario vs Luigi Online 同好会</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const nav = document.querySelector('nav');
+  const toTop = document.getElementById('backToTop');
+  const toggle = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('nav-links');
+
+  // スクロール時の処理(1フレームに1回だけ実行)
+  let ticking = false;
+  const onScroll = () => {
+    const y = window.scrollY;
+    nav.classList.toggle('scrolled', y > 50);
+    toTop.classList.toggle('show', y > 400);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(onScroll);
+    }
+  }, { passive: true });
+  onScroll();
+
+  // ページ先頭へ戻る
+  toTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+
+  // スマホ用メニューの開閉
+  const setMenu = (open) => {
+    menu.classList.toggle('show', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  };
+  toggle.addEventListener('click', () => setMenu(!menu.classList.contains('show')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+
+  // 3枚の画像を左右のボタンで切り替える
+  const carouselSlides = Array.from(document.querySelectorAll('.carousel-slide'));
+  const carouselCount = document.getElementById('carouselCount');
+  const showCarouselSlide = (index) => {
+    const current = (index + carouselSlides.length) % carouselSlides.length;
+    carouselSlides.forEach((slide, i) => {
+      const active = i === current;
+      slide.classList.toggle('is-active', active);
+      slide.setAttribute('aria-hidden', String(!active));
+    });
+    carouselCount.textContent = `${current + 1} / ${carouselSlides.length}`;
+  };
+  document.getElementById('carouselPrev').addEventListener('click', () => {
+    const current = carouselSlides.findIndex(slide => slide.classList.contains('is-active'));
+    showCarouselSlide(current - 1);
+  });
+  document.getElementById('carouselNext').addEventListener('click', () => {
+    const current = carouselSlides.findIndex(slide => slide.classList.contains('is-active'));
+    showCarouselSlide(current + 1);
+  });
+  showCarouselSlide(0);
+
+  // フェードイン(画面に入ったら一度だけ表示)
+  const fadeEls = document.querySelectorAll('.fade-in');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -100px 0px' });
+    fadeEls.forEach((el) => io.observe(el));
+  } else {
+    fadeEls.forEach((el) => el.classList.add('show'));
+  }
+})();
+</script>
+</body>
+</html>
