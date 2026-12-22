@@ -272,7 +272,7 @@ nav.scrolled { background: var(--main); }
   outline: none;
   border-color: var(--main);
 }
-.form-box button {
+.form-box button[type="submit"] {
   width: 100%;
   padding: 12px;
   background: var(--main);
@@ -283,12 +283,63 @@ nav.scrolled { background: var(--main); }
   cursor: pointer;
   transition: background 0.3s;
 }
-.form-box button:hover { background: var(--main-light); }
+.form-box button[type="submit"]:hover { background: var(--main-light); }
+.form-box button[type="submit"]:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* アイコン選択 */
+.icon-picker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+.icon-picker[hidden] { display: none; }
+.icon-controls { flex: 1; min-width: 0; }
+.icon-controls label { display: block; font-size: 14px; color: #555; margin-bottom: 6px; }
+.form-box .icon-controls input[type="file"] {
+  padding: 8px;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.icon-note { margin: 0; font-size: 12px; color: #888; }
+.icon-clear {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-left: 8px;
+  color: var(--main);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.icon-error { margin: 4px 0 0; font-size: 12px; color: #c62828; }
+
+/* アイコン(丸) */
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #ddd;
+}
+.icon-picker .avatar { width: 56px; height: 56px; }
+.avatar--default {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: bold;
+  font-size: 18px;
+}
 
 .comment {
-  padding: 10px 0;
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
   border-bottom: 1px solid #eee;
 }
+.comment-main { flex: 1; min-width: 0; }
 .comment-header { color: #666; font-size: 13px; }
 .comment-body {
   margin: 6px 0 0;
@@ -556,7 +607,7 @@ nav.scrolled { background: var(--main); }
     <div class="home-buttons">
       <a href="member.html" class="main-button">主要メンバー紹介</a>
       <a href="history.html" class="main-button">沿革</a>
-      <a href="https://discord.gg/M2JS2B3vHV" class="main-button" target="_blank" rel="noopener noreferrer">Discord参加</a>
+      <a href="https://discord.gg/pdFnaVTfHz" class="main-button" target="_blank" rel="noopener noreferrer">Discord参加</a>
       <a href="https://www.youtube.com/@MvLO_doukoukai_jp" class="main-button main-button--youtube" target="_blank" rel="noopener noreferrer">▶ 公式YouTube</a>
     </div>
   </div>
@@ -623,7 +674,21 @@ nav.scrolled { background: var(--main); }
           <input name="entry.1305317978" placeholder="名前(必須)" aria-label="名前" required maxlength="50">
           <input name="entry.1029779029" placeholder="メールアドレス(任意)" aria-label="メールアドレス" type="email">
           <textarea name="entry.380796284" placeholder="コメント(必須)" aria-label="コメント" rows="5" maxlength="300" required></textarea>
-          <button type="submit">送信</button>
+
+          <!-- アイコン(任意)。ICON_ENTRY を設定するまでは自動で非表示 -->
+          <div class="icon-picker" id="icon-picker" hidden>
+            <img id="icon-preview" class="avatar" alt="選択したアイコンのプレビュー" width="56" height="56" hidden>
+            <div class="icon-controls">
+              <label for="icon-file">アイコン画像(任意)</label>
+              <input type="file" id="icon-file" accept="image/png,image/jpeg,image/webp,image/gif">
+              <p class="icon-note">選んだ画像は小さく縮小され、コメントと一緒に公開されます。
+                <button type="button" class="icon-clear" id="icon-clear" hidden>画像を外す</button></p>
+              <p class="icon-error" id="icon-error" role="alert" hidden></p>
+            </div>
+          </div>
+          <input type="hidden" id="icon-data">
+
+          <button type="submit" id="submit-btn">送信</button>
         </form>
         <p id="thanks" hidden>コメントは正常に送信されました。コメントありがとうございます。(反映まで少し時間がかかることがあります)</p>
       </div>
@@ -658,12 +723,10 @@ nav.scrolled { background: var(--main); }
       <div class="discord-box">
         <h3>Discordサーバー参加</h3>
         <p>同好会公式Discordはこちら</p>
-        <a href="https://discord.gg/M2JS2B3vHV" class="discord-button" target="_blank" rel="noopener noreferrer">Discordサーバーに参加</a>
+        <a href="https://discord.gg/mCdQGTxTQy" class="discord-button" target="_blank" rel="noopener noreferrer">Discordサーバーに参加</a>
       </div>
-      <div class="footer-column">
       <h3>公式YouTubeはこちら</h3>
   <a href="https://www.youtube.com/@MvLO_doukoukai_jp" class="youtube-button" target="_blank" rel="noopener noreferrer">▶ YouTubeチャンネルを見る</a>
-      </div>
     </div>
     <div class="footer-bottom">
       <p>© 2025 Mario vs Luigi Online 同好会</p>
@@ -757,12 +820,117 @@ nav.scrolled { background: var(--main); }
     });
   }
 
+  /* =====================================================
+     コメント: アイコン機能の設定
+     1. Googleフォームに「アイコン」という質問(種類は「段落」・必須にしない)を追加
+     2. その質問の entry ID(entry.数字)を下の ICON_ENTRY に書く
+        → 書くまでは、アイコン欄は表示されず、従来どおり動きます
+     3. スプレッドシートでアイコンがE列になっていることを確認
+        (別の列なら ICON_COLUMN を変更。A列=0, B列=1, …)
+     ===================================================== */
+  const ICON_ENTRY = "entry.608684819";
+  const ICON_COLUMN = 4;
+  const ICON_SIZE = 64;                 // 保存するアイコンの一辺(px)
+  const ICON_MAX_FILE = 10 * 1024 * 1024; // 選べる元画像の上限(10MB)
+  const ICON_ENABLED = /^entry\.\d+$/.test(ICON_ENTRY);
+
   /* ---------- コメント送信フォーム ---------- */
   const form = document.getElementById("comment-form");
   const thanks = document.getElementById("thanks");
   const iframe = document.querySelector("iframe[name=hidden_iframe]");
+  const submitBtn = document.getElementById("submit-btn");
   let submitted = false;
-  form.addEventListener("submit", () => { submitted = true; });
+
+  const iconPicker = document.getElementById("icon-picker");
+  const iconFile = document.getElementById("icon-file");
+  const iconData = document.getElementById("icon-data");
+  const iconPreview = document.getElementById("icon-preview");
+  const iconClear = document.getElementById("icon-clear");
+  const iconError = document.getElementById("icon-error");
+  let converting = false;
+
+  const showIconError = (msg) => {
+    iconError.textContent = msg || "";
+    iconError.hidden = !msg;
+  };
+  const clearIcon = () => {
+    iconData.value = "";
+    iconFile.value = "";
+    iconPreview.removeAttribute("src");
+    iconPreview.hidden = true;
+    iconClear.hidden = true;
+    showIconError("");
+  };
+
+  // 画像を中央で正方形に切り抜き、ICON_SIZE四方のJPEGに縮小する(EXIFなどの付随情報も消える)
+  const toIconDataURL = (file) =>
+    new Promise((resolve, reject) => {
+      const url = URL.createObjectURL(file);
+      const img = new Image();
+      img.onload = () => {
+        const side = Math.min(img.naturalWidth, img.naturalHeight);
+        const sx = (img.naturalWidth - side) / 2;
+        const sy = (img.naturalHeight - side) / 2;
+        const canvas = document.createElement("canvas");
+        canvas.width = canvas.height = ICON_SIZE;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#fff"; // 透過PNGの背景は白にする
+        ctx.fillRect(0, 0, ICON_SIZE, ICON_SIZE);
+        ctx.drawImage(img, sx, sy, side, side, 0, 0, ICON_SIZE, ICON_SIZE);
+        URL.revokeObjectURL(url);
+        resolve(canvas.toDataURL("image/jpeg", 0.7));
+      };
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        reject(new Error("画像を読み込めませんでした"));
+      };
+      img.src = url;
+    });
+
+  if (ICON_ENABLED) {
+    iconPicker.hidden = false;
+    iconData.name = ICON_ENTRY; // 送信対象にする
+
+    iconFile.addEventListener("change", async () => {
+      const file = iconFile.files[0];
+      iconData.value = "";
+      showIconError("");
+      if (!file) { clearIcon(); return; }
+      if (!/^image\/(png|jpeg|webp|gif)$/.test(file.type)) {
+        clearIcon();
+        showIconError("PNG・JPEG・WebP・GIFの画像を選んでください。");
+        return;
+      }
+      if (file.size > ICON_MAX_FILE) {
+        clearIcon();
+        showIconError("画像が大きすぎます(10MBまで)。");
+        return;
+      }
+      converting = true;
+      submitBtn.disabled = true;
+      try {
+        const dataUrl = await toIconDataURL(file);
+        iconData.value = dataUrl;
+        iconPreview.src = dataUrl;
+        iconPreview.hidden = false;
+        iconClear.hidden = false;
+      } catch (err) {
+        clearIcon();
+        showIconError("この画像は読み込めませんでした。別の画像を試してください。");
+      } finally {
+        converting = false;
+        submitBtn.disabled = false;
+      }
+    });
+
+    iconClear.addEventListener("click", clearIcon);
+    form.addEventListener("reset", clearIcon);
+  }
+
+  form.addEventListener("submit", (e) => {
+    if (converting) { e.preventDefault(); return; }
+    submitted = true;
+  });
   iframe.addEventListener("load", () => {
     if (!submitted) return;
     submitted = false;
@@ -773,6 +941,33 @@ nav.scrolled { background: var(--main); }
   /* ---------- コメント表示(Googleスプレッドシート CSV) ---------- */
   const NG_WORDS = ["死ね", "バカ", "アホ", "クソ", ".exe"];
   const containsNG = (text) => NG_WORDS.some((w) => text.includes(w));
+
+  // 表示してよいアイコン: このページが作るJPEGのdata URLだけ(それ以外は無視して頭文字アイコンにする)
+  const ICON_RE = /^data:image\/jpeg;base64,[A-Za-z0-9+/=]{20,20000}$/;
+
+  // アイコンが無い人用: 名前の頭文字を、名前ごとに決まる色の丸に入れる
+  const makeDefaultAvatar = (name) => {
+    const el = document.createElement("div");
+    el.className = "avatar avatar--default";
+    el.setAttribute("aria-hidden", "true");
+    el.textContent = [...name.trim()][0] || "?";
+    let hue = 0;
+    for (const ch of name) hue = (hue * 31 + ch.codePointAt(0)) % 360;
+    el.style.background = "hsl(" + hue + " 55% 45%)";
+    return el;
+  };
+  const makeAvatar = (name, icon) => {
+    if (ICON_RE.test(icon)) {
+      const img = document.createElement("img");
+      img.className = "avatar";
+      img.src = icon;
+      img.alt = "";
+      img.width = 40;
+      img.height = 40;
+      return img;
+    }
+    return makeDefaultAvatar(name);
+  };
 
   // 引用符・改行入りのセルにも対応した簡易CSVパーサ
   function parseCSV(text) {
@@ -796,8 +991,10 @@ nav.scrolled { background: var(--main); }
     return rows;
   }
 
+  // A列から、アイコンの列まで読む(A=0 → 列番号+1文字目まで)
+  const lastCol = String.fromCharCode(65 + Math.max(ICON_COLUMN, 3));
   const CSV_URL =
-    "https://docs.google.com/spreadsheets/d/1zANzq3Jah4V7fVqmaRr4TH5alno0RKA5kWpI5cRMUcs/export?format=csv&range=A2:D";
+    "https://docs.google.com/spreadsheets/d/1zANzq3Jah4V7fVqmaRr4TH5alno0RKA5kWpI5cRMUcs/export?format=csv&range=A2:" + lastCol;
   const box = document.getElementById("comments");
 
   fetch(CSV_URL)
@@ -811,10 +1008,16 @@ nav.scrolled { background: var(--main); }
       const frag = document.createDocumentFragment();
 
       rows.reverse().forEach((row, i) => {
-        const [timestamp = "", name = "", , comment = ""] = row;
+        const timestamp = row[0] || "";
+        const name = row[1] || "";
+        const comment = row[3] || "";
+        const icon = (row[ICON_COLUMN] || "").trim();
 
         const item = document.createElement("div");
         item.className = "comment";
+
+        const main = document.createElement("div");
+        main.className = "comment-main";
 
         const head = document.createElement("div");
         head.className = "comment-header";
@@ -825,7 +1028,8 @@ nav.scrolled { background: var(--main); }
         body.className = "comment-body";
         body.textContent = containsNG(comment) ? "※不適切な内容のため表示できません" : comment;
 
-        item.append(head, body);
+        main.append(head, body);
+        item.append(makeAvatar(name, ICON_ENABLED ? icon : ""), main);
         frag.appendChild(item);
       });
 
