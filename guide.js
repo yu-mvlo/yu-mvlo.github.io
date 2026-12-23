@@ -1,7 +1,7 @@
 const API = "https://square-silence-439amvlo-guide.jojijoji-gg-201120.workers.dev";
 
 document.body.insertAdjacentHTML("beforeend", `
-<div style="position:fixed;right:16px;bottom:16px;z-index:999;text-align:right">
+<div style="position:fixed;right:16px;bottom:90px;z-index:999;text-align:right">
   <div id="g-box" hidden style="width:min(300px,85vw);background:#fff;color:#222;padding:12px;border-radius:12px;box-shadow:0 4px 16px #0005;text-align:left">
     <div id="g-log" style="max-height:240px;overflow:auto;white-space:pre-wrap">何をお探しですか?(個人情報は入力しないでください)</div>
     <select id="g-mode" style="margin-top:8px">
