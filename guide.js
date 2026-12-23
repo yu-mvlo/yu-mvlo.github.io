@@ -5,8 +5,8 @@ document.body.insertAdjacentHTML("beforeend", `
   <div id="g-box" hidden style="width:min(300px,85vw);background:#fff;color:#222;padding:12px;border-radius:12px;box-shadow:0 4px 16px #0005;text-align:left">
     <div id="g-log" style="max-height:240px;overflow:auto;white-space:pre-wrap">何をお探しですか?(個人情報は入力しないでください)</div>
     <select id="g-mode" style="margin-top:8px">
-      <option value="standard">SayuAI-3 Vapor(高速モデル)</option>
-      <option value="fast">SayuAI-3 Glacier (標準モデル)</option>
+      <option value="standard">SayuAI-3 Hydra (高速モデル)</option>
+      <option value="fast">SayuAI-3 Glacier (熟考モデル)</option>
     </select>
     <input id="g-in" placeholder="質問してEnter" style="width:100%;box-sizing:border-box;margin-top:8px;padding:6px">
   </div>
