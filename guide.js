@@ -19,7 +19,16 @@ $("g-in").onkeydown = async e => {
   const q = e.target.value.trim();
   if (e.key !== "Enter" || e.isComposing || !q) return;
   e.target.value = "";
-  $("g-log").append("\n\nあなた: " + q);
+ $("g-log").append("\n案内役: ");
+const parts = String(a).split(/(https:\/\/[\w\-.~:\/?#@!$&=+,;%]*[\w\/#=]|[\w-]+\.html(?:#[\w-]+)?)/);
+parts.forEach((part, i) => {
+  if (i % 2 === 0) return $("g-log").append(part);
+  const link = document.createElement("a");
+  link.href = part;
+  link.textContent = part;
+  link.style.color = "#0066cc";
+  $("g-log").append(link);
+});
   let a;
   try {
     const r = await fetch(API, {
