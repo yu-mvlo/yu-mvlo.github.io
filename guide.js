@@ -35,6 +35,8 @@ $("g-in").onkeydown = async e => {
   e.target.value = "";
   $("g-log").append("\n\nあなた: " + q);
   let a;
+  e.target.disabled = true;
+  e.target.placeholder = "考え中…";
   try {
     const r = await fetch(API, {
       method: "POST",
@@ -43,6 +45,7 @@ $("g-in").onkeydown = async e => {
     });
     a = (await r.json()).answer;
   } catch { a = "接続できませんでした。"; }
+  e.target.disabled = false;
+  e.target.placeholder = "例: MvLOの始め方は?";
+  e.target.focus();
   addAnswer(a);
-  $("g-log").scrollTop = $("g-log").scrollHeight;
-};
