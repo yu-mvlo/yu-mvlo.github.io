@@ -54,7 +54,7 @@ async function ask(q) {
       body: JSON.stringify({ question: q, mode: $("g-mode").value, talk })
     });
     a = (await r.json()).answer;
-    ok = !!a && !a.startsWith("今は回答できません");
+    ok = !!a && !a.startsWith("応答に失敗しました");
   } catch { a = "接続できませんでした。"; }
 
   wait.remove();
