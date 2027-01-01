@@ -6,7 +6,6 @@ document.body.insertAdjacentHTML("beforeend", `
     <div id="g-log" style="max-height:240px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere">何をお探しですか?(個人情報は入力しないでください)</div>
     <div style="margin-top:8px">
       <button class="g-ex">MvLOの始め方は?</button>
-      <button class="g-ex">大会を知りたい</button>
       <button class="g-ex">加入するには?</button>
     </div>
     <select id="g-mode" style="margin-top:8px;max-width:100%">
