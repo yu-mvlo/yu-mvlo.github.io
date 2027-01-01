@@ -10,8 +10,8 @@ document.body.insertAdjacentHTML("beforeend", `
       <button class="g-ex">加入するには?</button>
     </div>
     <select id="g-mode" style="margin-top:8px;max-width:100%">
-      <option value="standard">SayuAI-5.1 Hydra (推奨/推論モデル)</option>
-      <option value="fast">SayuAI-5.1 Ocean (高速モデル)</option>
+      <option value="standard">SayuAI-5.5 Hydra (推奨/推論モデル)</option>
+      <option value="fast">SayuAI-5.5 Ocean (高速モデル)</option>
     </select>
     <input id="g-in" placeholder="質問してEnter" style="width:100%;box-sizing:border-box;margin-top:8px;padding:6px">
   </div>
