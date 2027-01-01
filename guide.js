@@ -42,7 +42,7 @@ async function ask(q) {
   busy = true;
   $("g-log").append("\n\nあなた: " + q);
   const wait = document.createElement("span");
-  wait.textContent = "\n考え中…";
+  wait.textContent = "\n思考中…";
   $("g-log").append(wait);
   scrollLog();
 
