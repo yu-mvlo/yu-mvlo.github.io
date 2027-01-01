@@ -74,4 +74,4 @@ $("g-in").onkeydown = e => {
   e.target.value = "";
   ask(q);
 };
-document.querySelectorAll(".g-ex").forEach(b =>
+document.querySelectorAll(".g-ex").forEach(b => b.onclick = () => ask(b.textContent));
